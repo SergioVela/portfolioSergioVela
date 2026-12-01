@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="es" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergio Velasco, analista programador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Oscuro por defecto; si la persona eligió otro tema, se respeta
+  (function () {
+    var tema = 'dark';
+    try {
+      var guardado = localStorage.getItem('portafolio-tema');
+      if (guardado === 'light' || guardado === 'dark') { tema = guardado; }
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', tema);
+  })();
+</script>
+<style>
+:root {
+  --bg: #f5f6fb;
+  --surface: rgb(255 255 255 / .78);
+  --surface-2: rgb(15 24 48 / .06);
+  --border: rgb(15 24 48 / .1);
+  --text: #0c1226;
+  --muted: #58627c;
+  --accent: #4b57d6;
+  --accent-text: #ffffff;
+  --mint: #0b8f7f;
+  --spot: rgb(75 87 214 / .1);
+  --glow-1: rgb(75 87 214 / .16);
+  --glow-2: rgb(11 143 127 / .1);
+  --dot: rgb(15 24 48 / .12);
+  --code-key: #4b57d6;
+  --code-str: #a56a00;
+  --radius: 1.5rem;
+  --font: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #070a12;
+  --surface: rgb(255 255 255 / .04);
+  --surface-2: rgb(255 255 255 / .07);
+  --border: rgb(255 255 255 / .09);
+  --text: #eef1fa;
+  --muted: #8f9ab8;
+  --accent: #8b9bff;
+  --accent-text: #0a0e24;
+  --mint: #5eead4;
+  --spot: rgb(139 155 255 / .14);
+  --glow-1: rgb(99 112 255 / .28);
+  --glow-2: rgb(45 212 191 / .14);
+  --dot: rgb(255 255 255 / .16);
+  --code-key: #8b9bff;
+  --code-str: #f2c46d;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font); font-size: 1.0625rem; line-height: 1.65;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+/* resplandores de fondo */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(50rem 32rem at 12% -6%, var(--glow-1), transparent 70%),
+    radial-gradient(40rem 28rem at 100% 18%, var(--glow-2), transparent 70%);
+}
+h1, h2, h3 { margin: 0; color: var(--text); line-height: 1.08; text-wrap: balance; }
+p { margin: 0 0 1em; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { color: var(--accent); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.container { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 50; padding: .5rem 1rem; background: var(--text); color: var(--bg); border-radius: 10px; }
+
+/* menú flotante */
+.nav-wrap { position: sticky; top: 0; z-index: 20; padding-top: 1rem; }
+.nav {
+  display: flex; align-items: center; gap: .75rem;
+  width: min(72rem, 100% - 2rem); margin-inline: auto;
+  padding: .45rem .55rem .45rem 1.1rem;
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--border); border-radius: 999px;
+}
+.brand { flex: none; font-weight: 700; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+.nav nav { flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.nav nav::-webkit-scrollbar { display: none; }
+.nav ul { display: flex; gap: .15rem; justify-content: center; }
+.nav nav a { display: block; padding: .4rem .85rem; border-radius: 999px; font-size: .92rem; font-weight: 500; white-space: nowrap; color: var(--muted); text-decoration: none; }
+.nav nav a:hover { color: var(--text); }
+.nav nav a.activo { background: var(--surface-2); color: var(--text); }
+.controles { flex: none; display: flex; align-items: center; gap: .35rem; }
+.lang { display: flex; padding: 3px; background: var(--surface-2); border-radius: 999px; }
+.lang button { margin: 0; padding: .25rem .65rem; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 .8rem var(--font); cursor: pointer; }
+.lang button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.tema { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; padding: 0; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--text); cursor: pointer; }
+.tema svg { width: 1.05rem; height: 1.05rem; }
+.tema .sol { display: none; }
+[data-theme='dark'] .tema .sol { display: block; }
+[data-theme='dark'] .tema .luna { display: none; }
+@media (max-width: 52rem) { .nav ul { justify-content: flex-start; } .brand { display: none; } }
+
+/* piezas comunes */
+section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.titulo { margin-bottom: 1.75rem; font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 650; letter-spacing: -.035em; }
+.card {
+  position: relative; overflow: hidden; padding: 1.5rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: border-color .25s;
+}
+.card > * { position: relative; z-index: 1; }
+/* luz que sigue al cursor */
+.card::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 65%);
+}
+.card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.card:hover::before { opacity: 1; }
+.card h3 { font-size: 1.2rem; font-weight: 650; letter-spacing: -.02em; margin-bottom: .35rem; }
+.chip { display: inline-block; padding: .22rem .7rem; margin: 0 .35rem .4rem 0; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; font-size: .84rem; font-weight: 500; }
+.chip.acento { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.muted { color: var(--muted); }
+.btn { display: inline-block; padding: .8rem 1.45rem; border-radius: 999px; font: 600 .98rem var(--font); text-decoration: none; border: 1px solid transparent; transition: box-shadow .25s, border-color .25s; }
+.btn.primario { background: var(--accent); color: var(--accent-text); }
+.btn.primario:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+.btn.fantasma { border-color: var(--border); color: var(--text); background: var(--surface); }
+.btn.fantasma:hover { border-color: var(--text); }
+
+/* inicio */
+.hero { position: relative; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 5rem); }
+.hero::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(60% 75% at 30% 30%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(60% 75% at 30% 30%, #000, transparent 75%);
+}
+.hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+.estado { display: inline-flex; align-items: center; gap: .55rem; padding: .35rem .9rem; margin-bottom: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: .88rem; font-weight: 500; color: var(--muted); }
+.punto { width: .55rem; height: .55rem; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgb(52 211 153 / .18); }
+.hero h1 { font-size: clamp(3.3rem, 10vw, 7rem); font-weight: 700; letter-spacing: -.05em; line-height: .92; margin-bottom: 1.4rem; }
+.hero h1 span { display: block; }
+.role { font-weight: 500; font-size: clamp(1.15rem, 2.2vw, 1.5rem); letter-spacing: -.01em; color: var(--mint); margin-bottom: 1rem; }
+.hero .intro { max-width: 33rem; font-size: 1.15rem; color: var(--muted); margin-bottom: 1.75rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+.panel { display: grid; gap: 1rem; }
+.code { padding: 0; }
+.code .archivo { display: flex; align-items: center; justify-content: space-between; margin: 0; padding: .7rem 1.25rem; border-bottom: 1px solid var(--border); font: 500 .78rem var(--mono); color: var(--muted); }
+.code pre { margin: 0; padding: 1.15rem 1.25rem 1.35rem; overflow-x: auto; font: 400 .88rem/1.75 var(--mono); }
+.code .k { color: var(--code-key); font-weight: 500; }
+.code .c { color: var(--muted); font-style: italic; }
+.code .s { color: var(--code-str); }
+.mini { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.mini .card { padding: 1.1rem 1.25rem; }
+.mini p { margin: 0; }
+.mini .t { font-weight: 650; letter-spacing: -.02em; font-size: 1.1rem; }
+.mini .s { font-size: .9rem; color: var(--muted); }
+@media (min-width: 60rem) { .hero-grid { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; } }
+
+.sube { opacity: 0; transform: translateY(14px); animation: sube .8s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--i) * 90ms + 80ms); }
+@keyframes sube { to { opacity: 1; transform: none; } }
+.rev { transition: opacity .7s cubic-bezier(.2, .7, .2, 1), transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .rev:not(.visto) { opacity: 0; transform: translateY(18px); }
+@media (prefers-reduced-motion: reduce) {
+  .sube { opacity: 1; transform: none; animation: none; }
+  .rev { transition: none; }
+  .js .rev:not(.visto) { opacity: 1; transform: none; }
+}
+
+/* sobre mí */
+.sobre { display: grid; gap: 1rem; }
+.sobre .texto p:first-of-type { font-size: 1.2rem; color: var(--text); }
+.sobre .texto p { color: var(--muted); }
+.sobre .texto p:last-child { margin-bottom: 0; }
+@media (min-width: 48rem) {
+  .sobre { grid-template-columns: repeat(6, 1fr); }
+  .sobre .texto { grid-column: span 4; grid-row: span 2; padding: 2rem; }
+  .sobre .lado { grid-column: span 2; }
+}
+
+/* experiencia */
+.linea { position: relative; display: grid; gap: 1rem; padding-left: 1.75rem; }
+.linea::before { content: ''; position: absolute; left: .45rem; top: 1.6rem; bottom: 1.6rem; width: 2px; background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 10%, transparent)); border-radius: 2px; }
+.paso { position: relative; }
+.nodo { position: absolute; left: calc(-1.7rem + 1px); top: 1.55rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.linea .empresa { margin-bottom: 1rem; color: var(--muted); }
+.linea ul { margin: 0; }
+.linea li { position: relative; padding-left: 1.1rem; margin-bottom: .45rem; color: var(--muted); }
+.linea li::before { content: ''; position: absolute; left: 0; top: .72em; width: .35rem; height: .35rem; background: var(--mint); border-radius: 50%; }
+.periodo { margin-bottom: 1rem; }
+
+/* proyectos */
+.proyectos { display: grid; gap: 1rem; }
+.destacado { padding: 2rem; }
+.destacado h3 { font-size: 1.65rem; letter-spacing: -.03em; }
+.destacado .chips { margin: 1.1rem 0 0; }
+.vacio { display: flex; flex-direction: column; justify-content: center; background: transparent; border: 1.5px dashed var(--border); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.vacio p:last-child { margin: 0; }
+@media (min-width: 48rem) { .proyectos { grid-template-columns: 1.4fr 1fr; } }
+
+/* habilidades */
+.habilidades { display: grid; gap: 1rem; }
+.habilidades h3 { margin-bottom: .9rem; font-size: 1.05rem; }
+.habilidades .chips { margin: 0; }
+@media (min-width: 48rem) { .habilidades { grid-template-columns: repeat(3, 1fr); } }
+
+/* contacto */
+.contacto { padding: clamp(2rem, 5vw, 3.5rem); border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); background:
+  radial-gradient(40rem 20rem at 90% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+  radial-gradient(30rem 18rem at 0% 100%, color-mix(in srgb, var(--mint) 14%, transparent), transparent 70%),
+  var(--surface); }
+.contacto h2 { font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 700; letter-spacing: -.045em; margin-bottom: 1rem; }
+.contacto p { max-width: 32rem; font-size: 1.15rem; color: var(--muted); }
+.contacto .acciones { margin-top: 1.5rem; }
+.aviso { margin: 1.25rem 0 0; font-size: .9rem; opacity: .8; }
+
+/* pie */
+footer { padding-block: 1rem 2.5rem; }
+footer .info { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
+footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+
+<div class="nav-wrap">
+  <div class="nav">
+    <a class="brand" href="#inicio">Sergio Velasco</a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#inicio" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="#sobre-mi" data-es="Sobre mí" data-en="About">Sobre mí</a></li>
+        <li><a href="#experiencia" data-es="Experiencia" data-en="Experience">Experiencia</a></li>
+        <li><a href="#proyectos" data-es="Proyectos" data-en="Projects">Proyectos</a></li>
+        <li><a href="#habilidades" data-es="Habilidades" data-en="Skills">Habilidades</a></li>
+        <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="controles">
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="tema" type="button" id="tema" aria-label="Cambiar tema">
+        <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main id="contenido">
+
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="estado sube" style="--i:0"><span class="punto" aria-hidden="true"></span><span data-es="Abierto a nuevas oportunidades" data-en="Open to new opportunities">Abierto a nuevas oportunidades</span></p>
+        <h1 class="sube" style="--i:1"><span>Sergio</span><span>Velasco</span></h1>
+        <p class="role sube" style="--i:2" data-es="Analista programador" data-en="Programmer analyst">Analista programador</p>
+        <p class="intro sube" style="--i:3" data-es="Desarrollo reportes, procedimientos almacenados y pantallas web para sistemas financieros. Ahora estoy retomando Angular y armando proyectos propios." data-en="I build reports, stored procedures and web screens for financial systems. I'm now getting back into Angular and building projects of my own.">Desarrollo reportes, procedimientos almacenados y pantallas web para sistemas financieros. Ahora estoy retomando Angular y armando proyectos propios.</p>
+        <p class="acciones sube" style="--i:4">
+          <a class="btn primario" href="#proyectos" data-es="Ver proyectos" data-en="See projects">Ver proyectos</a>
+          <a class="btn fantasma" href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a>
+        </p>
+      </div>
+
+      <div class="panel sube" style="--i:4">
+        <div class="card code" role="img" aria-label="Ejemplo de consulta SQL">
+          <p class="archivo"><span>reporte_saldos.sql</span><span>SQL</span></p>
+<pre><code><span class="c">-- saldo por cliente</span>
+<span class="k">SELECT</span> c.Nombre, <span class="k">SUM</span>(m.Monto) <span class="k">AS</span> Saldo
+<span class="k">FROM</span> Clientes c
+<span class="k">JOIN</span> Movimientos m <span class="k">ON</span> m.ClienteID = c.ClienteID
+<span class="k">WHERE</span> m.Estatus = <span class="s">'VIGENTE'</span>
+<span class="k">GROUP BY</span> c.Nombre;</code></pre>
+        </div>
+        <div class="mini">
+          <div class="card">
+            <p class="t" data-es="Desde 2021" data-en="Since 2021">Desde 2021</p>
+            <p class="s" data-es="en sistemas financieros" data-en="in financial systems">en sistemas financieros</p>
+          </div>
+          <div class="card">
+            <p class="t">SQL, JSP, JS</p>
+            <p class="s" data-es="y Angular en repaso" data-en="and Angular, refreshing">y Angular en repaso</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="container">
+      <h2 class="titulo rev" data-es="Sobre mí" data-en="About">Sobre mí</h2>
+      <div class="sobre">
+        <div class="card texto rev">
+          <p data-es="Egresé de Ingeniería en Sistemas Computacionales en el Tecnológico Nacional de México (TecNM) en 2019. Desde 2021 trabajo como analista de sistemas y programador en el sector financiero." data-en="I graduated in Computer Systems Engineering from Tecnológico Nacional de México (TecNM) in 2019. Since 2021 I have worked as a systems analyst and programmer in the financial sector.">Egresé de Ingeniería en Sistemas Computacionales en el Tecnológico Nacional de México (TecNM) en 2019. Desde 2021 trabajo como analista de sistemas y programador en el sector financiero.</p>
+          <p data-es="Mi día a día es SQL: reportes, procedimientos almacenados y su revisión. También armo pantallas con JSP y JavaScript. Este sitio es mi forma de repasar Angular y de mostrar proyectos con el código a la vista." data-en="My day-to-day is SQL: reports, stored procedures and reviewing them. I also build screens with JSP and JavaScript. This site is how I am brushing up on Angular and showing projects with the code in plain view.">Mi día a día es SQL: reportes, procedimientos almacenados y su revisión. También armo pantallas con JSP y JavaScript. Este sitio es mi forma de repasar Angular y de mostrar proyectos con el código a la vista.</p>
+        </div>
+        <div class="card lado rev">
+          <h3 data-es="Estudios" data-en="Education">Estudios</h3>
+          <p data-es="Ingeniería en Sistemas Computacionales" data-en="Computer Systems Engineering" style="margin-bottom:.25rem">Ingeniería en Sistemas Computacionales</p>
+          <p class="muted" style="margin:0">TecNM, <span data-es="egreso 2019" data-en="graduated 2019">egreso 2019</span></p>
+        </div>
+        <div class="card lado rev">
+          <h3 data-es="Idiomas" data-en="Languages">Idiomas</h3>
+          <p style="margin-bottom:.25rem" data-es="Español, nativo" data-en="Spanish, native">Español, nativo</p>
+          <p class="muted" style="margin:0" data-es="Inglés, básico-intermedio (A2–B1)" data-en="English, basic to intermediate (A2–B1)">Inglés, básico-intermedio (A2–B1)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="container">
+      <h2 class="titulo rev" data-es="Experiencia" data-en="Experience">Experiencia</h2>
+      <div class="linea">
+        <div class="paso rev">
+          <span class="nodo" aria-hidden="true"></span>
+          <article class="card">
+            <p class="periodo">
+              <span class="chip acento">Feb 2026 – Oct 2026</span><span class="chip" data-es="Híbrido" data-en="Hybrid">Híbrido</span>
+            </p>
+            <h3 data-es="Analista programador" data-en="Programmer analyst">Analista programador</h3>
+            <p class="empresa">EFISYS</p>
+            <ul>
+              <li data-es="Reportes y procedimientos almacenados en SQL para un sistema financiero." data-en="Reports and stored procedures in SQL for a financial system.">Reportes y procedimientos almacenados en SQL para un sistema financiero.</li>
+              <li data-es="Pantallas web con JSP y JavaScript." data-en="Web screens with JSP and JavaScript.">Pantallas web con JSP y JavaScript.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="paso rev">
+          <span class="nodo" aria-hidden="true"></span>
+          <article class="card">
+            <p class="periodo">
+              <span class="chip acento" data-es="Sep 2021 – Ene 2026" data-en="Sep 2021 – Jan 2026">Sep 2021 – Ene 2026</span>
+            </p>
+            <h3 data-es="Analista de sistemas" data-en="Systems analyst">Analista de sistemas</h3>
+            <p class="empresa">SOFIPA CORPORATION</p>
+            <ul>
+              <li data-es="Análisis y soporte de los sistemas de la operación financiera de la empresa." data-en="Analysis and support of the systems behind the company's financial operations.">Análisis y soporte de los sistemas de la operación financiera de la empresa.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="container">
+      <h2 class="titulo rev" data-es="Proyectos" data-en="Projects">Proyectos</h2>
+      <div class="proyectos">
+        <article class="card destacado rev">
+          <p><span class="chip acento" data-es="En desarrollo" data-en="In progress">En desarrollo</span></p>
+          <h3 data-es="Este portafolio" data-en="This portfolio">Este portafolio</h3>
+          <p class="muted" data-es="Sitio personal hecho con Angular, con cambio de idioma entre español e inglés. Se publicará en AWS." data-en="Personal site built with Angular, switchable between Spanish and English. It will be hosted on AWS.">Sitio personal hecho con Angular, con cambio de idioma entre español e inglés. Se publicará en AWS.</p>
+          <p class="chips"><span class="chip">Angular</span><span class="chip">TypeScript</span><span class="chip">AWS</span></p>
+        </article>
+        <article class="card vacio rev">
+          <h3 data-es="Siguiente proyecto" data-en="Next project">Siguiente proyecto</h3>
+          <p class="muted" data-es="Aquí va el próximo que desarrolle." data-en="The next one I build will go here.">Aquí va el próximo que desarrolle.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="container">
+      <h2 class="titulo rev" data-es="Habilidades" data-en="Skills">Habilidades</h2>
+      <div class="habilidades">
+        <div class="card rev">
+          <h3 data-es="Bases de datos" data-en="Databases">Bases de datos</h3>
+          <p class="chips"><span class="chip">SQL</span><span class="chip" data-es="Procedimientos almacenados" data-en="Stored procedures">Procedimientos almacenados</span><span class="chip" data-es="Reportes" data-en="Reporting">Reportes</span></p>
+        </div>
+        <div class="card rev">
+          <h3>Web</h3>
+          <p class="chips"><span class="chip">JavaScript</span><span class="chip">JSP</span><span class="chip" data-es="Angular (en repaso)" data-en="Angular (refreshing)">Angular (en repaso)</span></p>
+        </div>
+        <div class="card rev">
+          <h3 data-es="Herramientas" data-en="Tools">Herramientas</h3>
+          <p class="chips"><span class="chip" data-es="Git y GitHub" data-en="Git and GitHub">Git y GitHub</span><span class="chip" data-es="AWS (capa gratuita)" data-en="AWS (free tier)">AWS (capa gratuita)</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="card contacto rev">
+        <h2 data-es="Hablemos" data-en="Let's talk">Hablemos</h2>
+        <p data-es="Si quieres hablar de una vacante o de un proyecto, escríbeme." data-en="If you want to talk about a role or a project, get in touch.">Si quieres hablar de una vacante o de un proyecto, escríbeme.</p>
+        <p class="acciones">
+          <a class="btn primario" href="#contacto" data-es="Correo" data-en="Email">Correo</a>
+          <a class="btn fantasma" href="#contacto">GitHub</a>
+          <a class="btn fantasma" href="#contacto">LinkedIn</a>
+        </p>
+        <p class="aviso" data-es="Vista previa: estos botones llevarán a tus enlaces cuando los agregues." data-en="Preview: these buttons will link to your profiles once you add them.">Vista previa: estos botones llevarán a tus enlaces cuando los agregues.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="info">
+      <p>© 2026 Sergio Francisco Velasco Cruz</p>
+      <p data-es="Hecho con Angular" data-en="Built with Angular">Hecho con Angular</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Idioma
+  var botones = document.querySelectorAll('.lang button');
+  function poner(lang) {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-' + lang + ']').forEach(function (el) {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    botones.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+    });
+  }
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () { poner(b.dataset.lang); });
+  });
+
+  // Tema claro u oscuro
+  document.getElementById('tema').addEventListener('click', function () {
+    var actual = document.documentElement.getAttribute('data-theme');
+    var nuevo = actual === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nuevo);
+    try { localStorage.setItem('portafolio-tema', nuevo); } catch (e) {}
+  });
+
+  // Sección activa en el menú
+  var enlaces = document.querySelectorAll('.nav nav a');
+  var activo = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) {
+        enlaces.forEach(function (a) {
+          a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { activo.observe(s); });
+
+  // Los bloques aparecen al llegar a ellos, una sola vez
+  var aparecer = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('visto');
+        aparecer.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.rev').forEach(function (el) { aparecer.observe(el); });
+
+  // Luz que sigue al cursor dentro de cada tarjeta
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('pointermove', function (ev) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+    });
+  });
+</script>
+</body>
+</html>

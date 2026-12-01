@@ -1,0 +1,164 @@
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="#inicio">Sergio Velasco</a>
+    <nav class="nav">
+      <a href="#sobre-mi">{{ lang() === 'es' ? 'Sobre mí' : 'About' }}</a>
+      <a href="#experiencia">{{ lang() === 'es' ? 'Experiencia' : 'Experience' }}</a>
+      <a href="#proyectos">{{ lang() === 'es' ? 'Proyectos' : 'Projects' }}</a>
+      <a href="#habilidades">{{ lang() === 'es' ? 'Habilidades' : 'Skills' }}</a>
+    </nav>
+    <a class="btn primary" href="#contacto">{{ lang() === 'es' ? 'Contacto' : 'Contact' }}</a>
+  </div>
+</header>
+
+<main class="container">
+  @if (loading()) {
+    <section>
+      <div class="card">
+        <p class="mono muted">Cargando datos desde Spring Boot API...</p>
+      </div>
+    </section>
+  } @else if (apiError()) {
+    <section>
+      <div class="card">
+        <h2>Backend Spring Boot no detectado</h2>
+        <p class="muted">{{ apiError() }}</p>
+        <p class="mono">Ejecuta: mvn spring-boot:run en backend-spring</p>
+      </div>
+    </section>
+  } @else if (portfolio(); as data) {
+    <section id="inicio">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+        <span class="muted">{{ data.profile.location }} · {{ data.profile.availability }}</span>
+        <div style="display:flex;gap:0.5rem;">
+          <button type="button" class="btn" (click)="loadLanguage('es')">ES</button>
+          <button type="button" class="btn" (click)="loadLanguage('en')">EN</button>
+          <button type="button" class="btn" (click)="toggleTheme()">
+            {{ isDark() ? 'Claro' : 'Oscuro' }}
+          </button>
+        </div>
+      </div>
+
+      <p class="mint" style="font-weight:600;margin-bottom:0.5rem;">{{ data.profile.headline }}</p>
+      <h1 style="font-size:clamp(2.5rem,5vw,4.2rem);line-height:1;margin-bottom:0.75rem;">
+        {{ data.profile.firstName }} {{ data.profile.lastName }}
+      </h1>
+      <p class="mono accent">{{ data.profile.roleLine }}</p>
+      <p class="muted" style="max-width:44rem;">{{ data.profile.summary }}</p>
+
+      <div class="grid-3" style="margin-top:2rem;">
+        @for (item of data.highlights; track item.label) {
+          <div class="card">
+            <div style="font-size:1.5rem;font-weight:700;">{{ item.value }}</div>
+            <div class="accent" style="font-weight:600;font-size:0.9rem;">{{ item.label }}</div>
+            <div class="muted" style="font-size:0.85rem;">{{ item.detail }}</div>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <h2>{{ lang() === 'es' ? 'Sobre mí' : 'About' }}</h2>
+      <div class="grid-2">
+        <div class="card">
+          <p>{{ data.profile.aboutLead }}</p>
+          <p class="muted">{{ data.profile.aboutBody }}</p>
+        </div>
+        <div class="card">
+          <h3>{{ data.education.degree }}</h3>
+          <p class="muted">{{ data.education.specialty }}</p>
+          <p>{{ data.education.institution }} · {{ data.education.graduationYear }}</p>
+          <p class="muted" style="font-size:0.875rem;">{{ data.education.recognition }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <h2>{{ lang() === 'es' ? 'Experiencia' : 'Experience' }}</h2>
+      <div style="display:grid;gap:1rem;">
+        @for (exp of data.experiences; track exp.id) {
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+              <div>
+                <h3 style="margin-bottom:0.2rem;">{{ exp.role }}</h3>
+                <p class="muted" style="margin-top:0;">{{ exp.company }}</p>
+              </div>
+              <span class="mono accent" style="font-size:0.85rem;">{{ exp.period }} · {{ exp.modality }}</span>
+            </div>
+            <ul>
+              @for (bullet of exp.highlights; track bullet) {
+                <li class="muted">{{ bullet }}</li>
+              }
+            </ul>
+            <p class="mono muted" style="font-size:0.8rem;margin-bottom:0;">{{ exp.stack.join(' · ') }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <h2>{{ lang() === 'es' ? 'Proyectos' : 'Projects' }}</h2>
+      <div class="grid-2">
+        @for (project of data.projects; track project.id) {
+          <article class="card">
+            <p class="mono mint" style="font-size:0.8rem;">{{ project.categoryLabel }} · {{ project.status }}</p>
+            <h3>{{ project.title }}</h3>
+            <p class="muted">{{ project.summary }}</p>
+            <p class="mono muted" style="font-size:0.8rem;margin-bottom:0;">{{ project.stack.join(' · ') }}</p>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <h2>{{ lang() === 'es' ? 'Habilidades' : 'Skills' }}</h2>
+      <div class="grid-3">
+        @for (cat of data.skillCategories; track cat.id) {
+          <div class="card">
+            <h3>{{ cat.title }}</h3>
+            <p class="muted" style="margin-bottom:0;">{{ cat.items.join(' / ') }}</p>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="card">
+        <h2>{{ lang() === 'es' ? 'Contacto' : 'Contact' }}</h2>
+        <p class="muted">{{ data.profile.email }} · {{ data.profile.phone }} · {{ data.profile.linkedinLabel }}</p>
+
+        <form (ngSubmit)="submitContact()" style="display:grid;gap:1rem;margin-top:1.5rem;">
+          <div class="grid-2">
+            <div>
+              <label for="name">{{ lang() === 'es' ? 'Nombre' : 'Name' }}</label>
+              <input id="name" name="name" [(ngModel)]="contactForm.name" required />
+            </div>
+            <div>
+              <label for="email">{{ lang() === 'es' ? 'Correo' : 'Email' }}</label>
+              <input id="email" name="email" type="email" [(ngModel)]="contactForm.email" required />
+            </div>
+          </div>
+          <div>
+            <label for="subject">{{ lang() === 'es' ? 'Asunto' : 'Subject' }}</label>
+            <input id="subject" name="subject" [(ngModel)]="contactForm.subject" required />
+          </div>
+          <div>
+            <label for="message">{{ lang() === 'es' ? 'Mensaje' : 'Message' }}</label>
+            <textarea id="message" name="message" rows="4" [(ngModel)]="contactForm.message" required></textarea>
+          </div>
+          @if (contactError()) {
+            <p style="color:#f87171;">{{ contactError() }}</p>
+          }
+          @if (contactReceipt()) {
+            <p class="mint">{{ contactReceipt() }}</p>
+          }
+          <div>
+            <button type="submit" class="btn primary" [disabled]="submitting()">
+              {{ submitting() ? 'Enviando...' : (lang() === 'es' ? 'Enviar mensaje' : 'Send message') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  }
+</main>

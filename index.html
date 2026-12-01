@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sergio Velasco — Desarrollador Full-Stack | Java · Spring Boot · Angular · SQL</title>
+    <meta
+      name="description"
+      content="Portafolio profesional de Sergio Francisco Velasco Cruz, Desarrollador Full-Stack y Analista Programador con más de 5 años en el sector financiero (Java, Spring Boot, SQL, Angular, AWS)."
+    />
+    <meta property="og:title" content="Sergio Velasco — Desarrollador Full-Stack" />
+    <meta
+      property="og:description"
+      content="Especialista en Java/Spring Boot, SQL, Angular, Android y AWS en el sector financiero."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var theme = 'dark';
+        try {
+          var saved = localStorage.getItem('portafolio-tema');
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          }
+        } catch (e) {}
+        document.documentElement.classList.toggle('dark', theme === 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

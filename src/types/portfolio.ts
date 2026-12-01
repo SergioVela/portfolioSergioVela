@@ -1,0 +1,114 @@
+export type Language = 'es' | 'en';
+export type Theme = 'dark' | 'light';
+
+export interface ProfileDTO {
+  fullName: string;
+  firstName: string;
+  lastName: string;
+  headline: string;
+  roleLine: string;
+  location: string;
+  availability: string;
+  phone: string;
+  email: string;
+  linkedinUrl: string;
+  linkedinLabel: string;
+  cvPdfUrl: string;
+  summary: string;
+  aboutLead: string;
+  aboutBody: string;
+}
+
+export interface HighlightMetric {
+  value: string;
+  label: string;
+  detail: string;
+}
+
+export interface ExperienceDTO {
+  id: string;
+  role: string;
+  company: string;
+  companySubtitle?: string;
+  period: string;
+  modality: string;
+  highlights: string[];
+  stack: string[];
+}
+
+export interface ProjectDTO {
+  id: string;
+  category: 'banking' | 'cloud' | 'fullstack';
+  categoryLabel: string;
+  status: string;
+  title: string;
+  context: string;
+  summary: string;
+  architectureNote: string;
+  deliverables: string[];
+  stack: string[];
+}
+
+export interface SkillCategoryDTO {
+  id: 'backend' | 'frontend' | 'mobile' | 'databases' | 'cloud' | 'methodologies';
+  title: string;
+  items: string[];
+}
+
+export interface EducationDTO {
+  degree: string;
+  specialty: string;
+  institution: string;
+  graduationYear: string;
+  recognition: string;
+}
+
+export interface LanguageProficiencyDTO {
+  name: string;
+  level: string;
+}
+
+export interface PortfolioDTO {
+  lang: Language;
+  profile: ProfileDTO;
+  highlights: HighlightMetric[];
+  experiences: ExperienceDTO[];
+  projects: ProjectDTO[];
+  skillCategories: SkillCategoryDTO[];
+  education: EducationDTO;
+  languages: LanguageProficiencyDTO[];
+  apiContractVersion: string;
+}
+
+export interface ContactRequestDTO {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
+export interface ContactResponseDTO {
+  id: string;
+  status: 'RECEIVED' | 'FORWARDED_TO_SPRING';
+  receivedAt: string;
+  message: string;
+}
+
+export interface ApiHealthDTO {
+  status: 'UP';
+  service: string;
+  springProxyConfigured: boolean;
+  endpoints: string[];
+  timestamp: string;
+}
+
+export interface StarterFileDTO {
+  project: 'backend-spring' | 'frontend-angular';
+  path: string;
+  content: string;
+}
+
+export interface StarterProjectResponseDTO {
+  files: StarterFileDTO[];
+}
+
