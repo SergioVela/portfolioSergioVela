@@ -32,7 +32,7 @@ jobs:
 
       - name: Build Angular for GitHub Pages
         working-directory: starter-projects/frontend-angular
-        run: npm run build:pages
+        run: npx ng build --base-href /${{ github.event.repository.name }}/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
