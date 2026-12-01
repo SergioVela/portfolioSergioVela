@@ -1,6 +1,5 @@
 import {ArrowDownToLine, Moon, Sun} from 'lucide-react';
 import {useState} from 'react';
-import {portfolioApi} from '../services/portfolioApi';
 import type {HighlightMetric, Language, ProfileDTO, Theme} from '../types/portfolio';
 import {SpotlightCard} from './SpotlightCard';
 
@@ -122,23 +121,20 @@ export function HeroSection({
               >
                 {lang === 'es' ? 'Ver experiencia' : 'View experience'}
               </a>
-              <button
-                type="button"
-                onClick={() => void portfolioApi.downloadStarterZip('all')}
-                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] transition-colors duration-150 hover:border-[var(--accent)]"
+              <a
+                href="#proyectos"
+                className="inline-flex shrink-0 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text)] no-underline transition-colors duration-150 hover:border-[var(--accent)]"
               >
-                <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  {lang === 'es' ? 'Descargar Angular + Spring (.zip)' : 'Download Angular + Spring (.zip)'}
-                </span>
-              </button>
+                {lang === 'es' ? 'Ver proyectos' : 'View projects'}
+              </a>
               <a
                 href={profile.cvPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex shrink-0 whitespace-nowrap rounded-lg border border-transparent px-3 py-2.5 text-sm font-medium text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--text)]"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-3 py-2.5 text-sm font-medium text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--text)]"
               >
-                {lang === 'es' ? 'CV en PDF' : 'CV PDF'}
+                <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
+                <span>{lang === 'es' ? 'CV en PDF' : 'CV PDF'}</span>
               </a>
             </div>
           </div>

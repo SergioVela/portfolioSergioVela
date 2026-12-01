@@ -8,8 +8,10 @@
   --accent: #4b57d6;
   --accent-text: #ffffff;
   --mint: #0b8f7f;
+  --spot: rgba(75, 87, 214, 0.11);
   --glow-1: rgba(75, 87, 214, 0.14);
   --glow-2: rgba(11, 143, 127, 0.09);
+  --dot: rgba(15, 24, 48, 0.13);
   --code-key: #4b57d6;
   --code-str: #a56a00;
   --code-type: #0b8f7f;
@@ -25,8 +27,10 @@
   --accent: #8b9bff;
   --accent-text: #0a0e24;
   --mint: #5eead4;
+  --spot: rgba(139, 155, 255, 0.15);
   --glow-1: rgba(99, 112, 255, 0.24);
   --glow-2: rgba(45, 212, 191, 0.13);
+  --dot: rgba(255, 255, 255, 0.16);
   --code-key: #8b9bff;
   --code-str: #f2c46d;
   --code-type: #5eead4;
@@ -46,7 +50,7 @@ body {
 .ambient-bg {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background:
     radial-gradient(50rem 32rem at 12% -6%, var(--glow-1), transparent 70%),
@@ -71,7 +75,19 @@ a { color: var(--accent); }
 .nav a:hover { color: var(--text); }
 
 section { padding-block: 3.25rem; }
-.hero { padding-top: 2rem; }
+.hero { position: relative; padding-top: 2rem; }
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(62% 75% at 28% 30%, #000, transparent 78%);
+  -webkit-mask-image: radial-gradient(62% 75% at 28% 30%, #000, transparent 78%);
+}
+
 .utility-bar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2.25rem;
@@ -112,10 +128,36 @@ section { padding-block: 3.25rem; }
 .btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; }
 
 .card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 1rem; padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 0%),
+    var(--spot),
+    transparent 65%
+  );
 }
 .card:hover { border-color: color-mix(in srgb, var(--accent) 42%, var(--border)); }
+.card:hover::before { opacity: 1; }
 
 .section-title { font-size: clamp(1.75rem, 3vw, 2.25rem); margin-bottom: 1.5rem; letter-spacing: -0.025em; }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }

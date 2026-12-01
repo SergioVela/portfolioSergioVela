@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { SpotlightDirective } from './directives/spotlight.directive';
 import { ContactRequestDTO, Language } from './models/portfolio.model';
 import { PortfolioService } from './services/portfolio.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, SpotlightDirective],
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnInit {
