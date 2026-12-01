@@ -168,7 +168,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDTO> = {
         title: 'Portafolio Desacoplado con Contrato REST Spring Boot',
         context: 'Frontend modular listo para consumir backend Java Spring Boot 3',
         summary:
-          'Interfaz bilingüe (ES/EN) con cambio de tema claro/oscuro conectada a endpoints REST tipados (/api/v1/portfolio, /api/v1/contact, /api/v1/health) con kit de integración listo para Angular 19 y Spring Boot.',
+          'Interfaz bilingüe (ES/EN) con cambio de tema claro/oscuro conectada a endpoints REST tipados (/api/v1/portfolio, /api/v1/contact, /api/v1/health) con kit de integración listo para Angular 20 y Spring Boot.',
         architectureNote:
           'Capa de servicio frontend desacoplada por DTOs y proxy opcional SPRING_API_BASE_URL; permite reemplazar la capa Node/Express local por un backend Spring Boot 3 sin modificar los componentes visuales.',
         deliverables: [
@@ -176,7 +176,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDTO> = {
           'Servicio Angular HttpClient listo para copiar (/angular-spring-kit)',
           'Controlador Java Spring Boot 3 con @RestController, CORS y DTO records',
         ],
-        stack: ['Angular 19', 'Spring Boot 3', 'TypeScript', 'REST API', 'Java 21'],
+        stack: ['Angular 20', 'Spring Boot 3', 'TypeScript', 'REST API', 'Java 21'],
       },
     ],
     skillCategories: [
@@ -391,7 +391,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDTO> = {
         title: 'Decoupled Portfolio with Spring Boot REST Contract',
         context: 'Modular frontend ready for a Java Spring Boot 3 backend',
         summary:
-          'Bilingual (ES/EN) dark/light portfolio consuming typed REST endpoints (/api/v1/portfolio, /api/v1/contact, /api/v1/health) with an Angular 19 + Spring Boot integration kit.',
+          'Bilingual (ES/EN) dark/light portfolio consuming typed REST endpoints (/api/v1/portfolio, /api/v1/contact, /api/v1/health) with an Angular 20 + Spring Boot integration kit.',
         architectureNote:
           'Frontend service layer decoupled via typed DTOs and optional SPRING_API_BASE_URL proxying, allowing instant swap from local Express to a Spring Boot 3 server.',
         deliverables: [
@@ -399,7 +399,7 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDTO> = {
           'Copy-ready Angular HttpClient service (/angular-spring-kit)',
           'Spring Boot 3 @RestController, CORS config & Java record DTOs',
         ],
-        stack: ['Angular 19', 'Spring Boot 3', 'TypeScript', 'REST API', 'Java 21'],
+        stack: ['Angular 20', 'Spring Boot 3', 'TypeScript', 'REST API', 'Java 21'],
       },
     ],
     skillCategories: [

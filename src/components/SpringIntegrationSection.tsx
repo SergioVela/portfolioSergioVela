@@ -121,8 +121,8 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
             </h2>
             <p className="mt-2 mb-0 max-w-2xl text-sm text-[var(--muted)]">
               {lang === 'es'
-                ? 'Descarga el backend Maven en Spring Boot 3 (Java 21) y el frontend en Angular 19 ya conectados entre sí con tu CV, o prueba el contrato REST en vivo.'
-                : 'Download the Spring Boot 3 (Java 21) Maven backend and Angular 19 frontend pre-wired with your CV data, or test the live REST contract.'}
+                ? 'Descarga el backend Maven en Spring Boot 3 (Java 21) y el frontend en Angular 20 ya conectados entre sí con tu CV, o prueba el contrato REST en vivo.'
+                : 'Download the Spring Boot 3 (Java 21) Maven backend and Angular 20 frontend pre-wired with your CV data, or test the live REST contract.'}
             </p>
           </div>
 
@@ -240,7 +240,7 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
                   >
                     <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
-                      {downloadingTarget === 'angular' ? 'Generando...' : 'Angular 19 (.zip)'}
+                      {downloadingTarget === 'angular' ? 'Generando...' : 'Angular 20 (.zip)'}
                     </span>
                   </button>
                 </div>
@@ -277,7 +277,7 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
                           : 'text-[var(--muted)] hover:text-[var(--text)]'
                       }`}
                     >
-                      frontend-angular (v19)
+                      frontend-angular (v20)
                     </button>
                   </div>
 
