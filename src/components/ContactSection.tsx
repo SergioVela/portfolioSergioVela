@@ -2,6 +2,7 @@ import {ArrowDownToLine, Check, Copy, Send} from 'lucide-react';
 import {type FormEvent, useState} from 'react';
 import {portfolioApi} from '../services/portfolioApi';
 import type {ContactResponseDTO, Language, ProfileDTO} from '../types/portfolio';
+import {trackEvent} from '../utils/analytics';
 
 interface ContactSectionProps {
   lang: Language;
@@ -22,6 +23,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopiedEmail(true);
+      trackEvent('contact-email-copy', 'Correo copiado (1 clic)');
       window.setTimeout(() => setCopiedEmail(false), 1800);
     } catch {
       // Clipboard API fallback omitted intentionally
@@ -42,6 +44,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
         message,
       });
       setReceipt(response);
+      trackEvent('contact-form-submitted', 'Formulario de contacto enviado');
       setName('');
       setEmail('');
       setSubject('');
@@ -81,6 +84,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                     <div className="flex items-center gap-2">
                       <a
                         href={`mailto:${profile.email}`}
+                        onClick={() => trackEvent('link-email-contact', 'Clic en correo (Contacto)')}
                         className="font-mono text-xs text-[var(--text)] underline-offset-4 hover:text-[var(--accent)]"
                       >
                         {profile.email}
@@ -100,6 +104,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                     <span className="text-[var(--muted)]">{lang === 'es' ? 'Teléfono' : 'Phone'}</span>
                     <a
                       href="tel:+522212584361"
+                      onClick={() => trackEvent('link-phone-contact', 'Clic en teléfono (Contacto)')}
                       className="font-mono text-xs tabular-nums text-[var(--text)] hover:text-[var(--accent)]"
                     >
                       {profile.phone}
@@ -112,6 +117,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                       href={profile.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('link-linkedin-contact', 'Clic en LinkedIn (Contacto)')}
                       className="min-w-0 break-all font-mono text-xs text-[var(--accent)] underline-offset-4"
                     >
                       {profile.linkedinLabel}
@@ -124,6 +130,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                       href={profile.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => trackEvent('link-github-contact', 'Clic en GitHub (Contacto)')}
                       className="min-w-0 break-all font-mono text-xs text-[var(--accent)] underline-offset-4"
                     >
                       {profile.githubLabel}
@@ -140,6 +147,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={`mailto:${profile.email}`}
+                  onClick={() => trackEvent('link-email-cta', 'Clic en correo directo (Contacto)')}
                   className="inline-flex shrink-0 whitespace-nowrap rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-text)] no-underline transition-opacity duration-150 hover:opacity-90"
                 >
                   {lang === 'es' ? 'Enviar correo directo' : 'Send direct email'}
@@ -148,6 +156,8 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                   href={profile.cvPdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  download="CV_Sergio_Velasco_Desarrollador_FullStack.pdf"
+                  onClick={() => trackEvent('cv-download-contact', 'Descarga CV PDF (Contacto)')}
                   className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text)] no-underline transition-colors duration-150 hover:border-[var(--accent)]"
                 >
                   <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />

@@ -1,6 +1,7 @@
-import {ArrowUpRight, X} from 'lucide-react';
-import {useEffect, useState} from 'react';
+import {ArrowUpRight, Code2, ExternalLink, X} from 'lucide-react';
+import {useEffect, useMemo, useState} from 'react';
 import type {Language, ProjectDTO} from '../types/portfolio';
+import {trackEvent} from '../utils/analytics';
 import {SpotlightCard} from './SpotlightCard';
 
 interface ProjectsSectionProps {
@@ -8,11 +9,19 @@ interface ProjectsSectionProps {
   projects: ProjectDTO[];
 }
 
-type ProjectFilter = 'all' | 'banking' | 'cloud' | 'fullstack';
+const CATEGORY_LABELS: Record<string, {es: string; en: string}> = {
+  banking: {es: 'Core Bancario y SQL', en: 'Core Banking & SQL'},
+  cloud: {es: 'Cloud y AWS', en: 'Cloud & AWS'},
+  fullstack: {es: 'Angular + Spring', en: 'Angular + Spring'},
+  mobile: {es: 'Móvil / Android', en: 'Mobile / Android'},
+  ai: {es: 'IA & RAG', en: 'AI & RAG'},
+  personal: {es: 'Personales', en: 'Personal'},
+};
 
 export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
-  const [filter, setFilter] = useState<ProjectFilter>('all');
+  const [filter, setFilter] = useState<string>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectDTO | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -25,15 +34,31 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [selectedProject]);
 
-  const filters: Array<{id: ProjectFilter; es: string; en: string}> = [
-    {id: 'all', es: 'Todos', en: 'All'},
-    {id: 'banking', es: 'Core Bancario y SQL', en: 'Core Banking & SQL'},
-    {id: 'cloud', es: 'Cloud y AWS', en: 'Cloud & AWS'},
-    {id: 'fullstack', es: 'Angular + Spring', en: 'Angular + Spring'},
-  ];
+  const filters = useMemo(() => {
+    const items: Array<{id: string; label: string}> = [
+      {id: 'all', label: lang === 'es' ? 'Todos' : 'All'},
+    ];
+    const seen = new Set<string>();
+
+    for (const project of projects) {
+      if (!project.category || seen.has(project.category)) continue;
+      seen.add(project.category);
+      const mapped = CATEGORY_LABELS[project.category];
+      items.push({
+        id: project.category,
+        label: mapped ? mapped[lang] : project.categoryLabel,
+      });
+    }
+
+    return items;
+  }, [lang, projects]);
 
   const visibleProjects =
     filter === 'all' ? projects : projects.filter((project) => project.category === filter);
+
+  function markImageFailed(projectId: string) {
+    setFailedImages((prev) => (prev[projectId] ? prev : {...prev, [projectId]: true}));
+  }
 
   return (
     <section id="proyectos" className="py-14 sm:py-18">
@@ -67,7 +92,7 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
                     : 'text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
-                {lang === 'es' ? item.es : item.en}
+                {item.label}
               </button>
             ))}
           </div>
@@ -77,6 +102,18 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
           {visibleProjects.map((project) => (
             <SpotlightCard key={project.id} className="flex flex-col justify-between p-6 sm:p-7">
               <div>
+                {project.imageUrl && !failedImages[project.id] && (
+                  <div className="mb-4 aspect-video overflow-hidden rounded-xl border border-[var(--border)] bg-[#070a12]">
+                    <img
+                      src={project.imageUrl}
+                      alt={project.imageAlt || project.title}
+                      loading="lazy"
+                      onError={() => markImageFailed(project.id)}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                )}
+
                 <p className="mb-2 font-mono text-xs text-[var(--muted)]">
                   <span className="text-[var(--mint)]">{project.categoryLabel}</span>
                   <span className="mx-2" aria-hidden="true">
@@ -90,18 +127,61 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
                 <p className="mb-5 text-sm leading-relaxed text-[var(--muted)]">{project.summary}</p>
               </div>
 
-              <div className="flex min-w-0 items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
                 <p className="m-0 min-w-0 flex-1 truncate font-mono text-xs text-[var(--muted)]">
                   {project.stack.join(' · ')}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] transition-colors duration-150 hover:border-[var(--accent)]"
-                >
-                  <span>{lang === 'es' ? 'Ver detalle' : 'View details'}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
+
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent(`project-github-${project.id}`, `Proyecto GitHub: ${project.title}`)
+                      }
+                      aria-label={
+                        lang === 'es'
+                          ? `Repositorio GitHub de ${project.title}`
+                          : `GitHub repository for ${project.title}`
+                      }
+                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] no-underline transition-colors duration-150 hover:border-[var(--accent)]"
+                    >
+                      <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>GitHub</span>
+                    </a>
+                  )}
+
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() =>
+                        trackEvent(`project-demo-${project.id}`, `Proyecto Demo: ${project.title}`)
+                      }
+                      aria-label={
+                        lang === 'es'
+                          ? `Demo en vivo de ${project.title}`
+                          : `Live demo for ${project.title}`
+                      }
+                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-2.5 py-1.5 text-xs font-semibold text-[var(--text)] no-underline transition-colors duration-150 hover:border-[var(--accent)]"
+                    >
+                      <span>Demo</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] transition-colors duration-150 hover:border-[var(--accent)]"
+                  >
+                    <span>{lang === 'es' ? 'Ver detalle' : 'View details'}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </SpotlightCard>
           ))}
@@ -140,7 +220,58 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
               </button>
             </div>
 
+            {selectedProject.imageUrl && !failedImages[selectedProject.id] && (
+              <div className="mb-4 flex items-center justify-center overflow-hidden rounded-xl border border-[var(--border)] bg-[#070a12]">
+                <img
+                  src={selectedProject.imageUrl}
+                  alt={selectedProject.imageAlt || selectedProject.title}
+                  onError={() => markImageFailed(selectedProject.id)}
+                  className="max-h-72 w-full object-contain"
+                />
+              </div>
+            )}
+
             <p className="mb-4 text-sm leading-relaxed text-[var(--muted)]">{selectedProject.summary}</p>
+
+            {(selectedProject.demoUrl || selectedProject.repoUrl) && (
+              <div className="mb-5 flex flex-wrap gap-2.5">
+                {selectedProject.demoUrl && (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent(
+                        `project-demo-${selectedProject.id}`,
+                        `Proyecto Demo (Modal): ${selectedProject.title}`,
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-text)] no-underline transition-opacity duration-150 hover:opacity-90"
+                  >
+                    <span>{lang === 'es' ? 'Ver demo en vivo' : 'View live demo'}</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+
+                {selectedProject.repoUrl && (
+                  <a
+                    href={selectedProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent(
+                        `project-github-${selectedProject.id}`,
+                        `Proyecto GitHub (Modal): ${selectedProject.title}`,
+                      )
+                    }
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text)] no-underline transition-colors duration-150 hover:border-[var(--accent)]"
+                  >
+                    <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{lang === 'es' ? 'Ver código en GitHub' : 'View source on GitHub'}</span>
+                  </a>
+                )}
+              </div>
+            )}
 
             <div className="mb-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
               <p className="mb-1 font-mono text-xs font-medium text-[var(--accent)]">
@@ -155,7 +286,7 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
               <p className="mb-2 text-xs font-semibold text-[var(--text)]">
                 {lang === 'es' ? 'Entregables clave' : 'Key deliverables'}
               </p>
-              <ul className="m-0 space-y-2 p-0 list-none">
+              <ul className="m-0 list-none space-y-2 p-0">
                 {selectedProject.deliverables.map((item) => (
                   <li
                     key={item}

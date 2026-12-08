@@ -27,7 +27,36 @@ export class AppComponent implements OnInit {
   readonly selectedProject = signal<ProjectDTO | null>(null);
   readonly mobileMenuOpen = signal<boolean>(false);
   readonly copiedEmail = signal<boolean>(false);
+  readonly failedProjectImages = signal<Record<string, boolean>>({});
   private copyTimer?: ReturnType<typeof setTimeout>;
+
+  readonly projectCategories = computed(() => {
+    const projects = this.portfolio()?.projects ?? [];
+    const currentLang = this.lang();
+    const labelMap: Record<string, { es: string; en: string }> = {
+      banking: { es: 'Core Bancario', en: 'Core Banking' },
+      cloud: { es: 'Cloud & AWS', en: 'Cloud & AWS' },
+      fullstack: { es: 'Angular + Spring', en: 'Angular + Spring' },
+      mobile: { es: 'Móvil / Android', en: 'Mobile / Android' },
+      ai: { es: 'IA & RAG', en: 'AI & RAG' },
+      personal: { es: 'Personales', en: 'Personal' },
+    };
+
+    const seen = new Set<string>();
+    const categories: Array<{ id: string; label: string }> = [];
+
+    for (const project of projects) {
+      if (!project.category || seen.has(project.category)) continue;
+      seen.add(project.category);
+      const mapped = labelMap[project.category];
+      categories.push({
+        id: project.category,
+        label: mapped ? mapped[currentLang] : project.categoryLabel,
+      });
+    }
+
+    return categories;
+  });
 
   readonly filteredProjects = computed(() => {
     const data = this.portfolio();
@@ -35,6 +64,10 @@ export class AppComponent implements OnInit {
     if (filter === 'all') return data.projects;
     return data.projects.filter((project) => project.category === filter);
   });
+
+  markProjectImageFailed(projectId: string): void {
+    this.failedProjectImages.update((prev) => ({ ...prev, [projectId]: true }));
+  }
 
   readonly filteredSkills = computed(() => {
     const data = this.portfolio();
@@ -104,6 +137,10 @@ export class AppComponent implements OnInit {
     }
   }
 
+  trackEvent(eventName: string, title?: string): void {
+    this.analyticsService.trackEvent(eventName, title);
+  }
+
   async copyEmail(email: string): Promise<void> {
     try {
       if (navigator.clipboard?.writeText) {
@@ -119,6 +156,7 @@ export class AppComponent implements OnInit {
         document.body.removeChild(helper);
       }
       this.copiedEmail.set(true);
+      this.trackEvent('contact-email-copy', 'Correo copiado (1 clic)');
       if (this.copyTimer) clearTimeout(this.copyTimer);
       this.copyTimer = setTimeout(() => this.copiedEmail.set(false), 2000);
     } catch {
@@ -147,6 +185,7 @@ export class AppComponent implements OnInit {
       const body = encodeURIComponent(
         `Nombre: ${trimmedName}\nCorreo: ${trimmedEmail}\n\n${trimmedMessage}`
       );
+      this.trackEvent('contact-form-mailto', 'Formulario abierto en cliente de correo');
       window.location.href = `mailto:${data.profile.email}?subject=${subject}&body=${body}`;
       this.contactReceipt.set(
         this.lang() === 'es'
@@ -169,6 +208,7 @@ export class AppComponent implements OnInit {
       })
       .subscribe({
         next: () => {
+          this.trackEvent('contact-form-submitted', 'Formulario de contacto enviado');
           this.contactReceipt.set(
             this.lang() === 'es'
               ? '¡Mensaje enviado correctamente! Te responderé pronto.'

@@ -11,6 +11,7 @@ import {SpringIntegrationSection} from './components/SpringIntegrationSection';
 import {PORTFOLIO_DATA} from './data/portfolioData';
 import {portfolioApi} from './services/portfolioApi';
 import type {Language, PortfolioDTO, Theme} from './types/portfolio';
+import {trackEvent} from './utils/analytics';
 
 function getInitialTheme(): Theme {
   if (typeof window === 'undefined') return 'dark';
@@ -150,6 +151,7 @@ export default function App() {
                 href={portfolio.profile.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('link-github-footer', 'Clic en GitHub (Footer)')}
                 className="text-[var(--accent)] hover:underline"
               >
                 GitHub
@@ -159,6 +161,7 @@ export default function App() {
                 href={portfolio.profile.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('link-linkedin-footer', 'Clic en LinkedIn (Footer)')}
                 className="text-[var(--accent)] hover:underline"
               >
                 LinkedIn

@@ -72,6 +72,7 @@
               target="_blank"
               rel="noopener noreferrer"
               download="CV_Sergio_Velasco_Desarrollador_FullStack.pdf"
+              (click)="trackEvent('cv-download-hero', 'Descarga CV PDF (Hero)')"
             >
               {{ lang() === 'es' ? 'CV en PDF' : 'CV PDF' }}
             </a>
@@ -229,15 +230,11 @@
           <button type="button" [class.active]="projectFilter() === 'all'" (click)="projectFilter.set('all')">
             {{ lang() === 'es' ? 'Todos' : 'All' }}
           </button>
-          <button type="button" [class.active]="projectFilter() === 'banking'" (click)="projectFilter.set('banking')">
-            {{ lang() === 'es' ? 'Core Bancario' : 'Core Banking' }}
-          </button>
-          <button type="button" [class.active]="projectFilter() === 'cloud'" (click)="projectFilter.set('cloud')">
-            Cloud & AWS
-          </button>
-          <button type="button" [class.active]="projectFilter() === 'fullstack'" (click)="projectFilter.set('fullstack')">
-            Angular + Spring
-          </button>
+          @for (cat of projectCategories(); track cat.id) {
+            <button type="button" [class.active]="projectFilter() === cat.id" (click)="projectFilter.set(cat.id)">
+              {{ cat.label }}
+            </button>
+          }
         </div>
       </div>
 
@@ -245,6 +242,16 @@
         @for (project of filteredProjects(); track project.id) {
           <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
+              @if (project.imageUrl && !failedProjectImages()[project.id]) {
+                <div class="project-thumb">
+                  <img
+                    [src]="project.imageUrl"
+                    [alt]="project.imageAlt || project.title"
+                    loading="lazy"
+                    (error)="markProjectImageFailed(project.id)"
+                  />
+                </div>
+              }
               <p class="mono mint" style="font-size:0.78rem;margin-top:0;">
                 {{ project.categoryLabel }} · {{ project.status }}
               </p>
@@ -256,9 +263,35 @@
               <p class="mono muted" style="margin:0;min-width:0;flex:1;font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                 {{ project.stack.join(' · ') }}
               </p>
-              <button type="button" class="btn detail-btn" style="flex-shrink:0;" (click)="selectedProject.set(project)">
-                {{ lang() === 'es' ? 'Ver detalle' : 'View details' }}
-              </button>
+              <div class="project-actions">
+                @if (project.repoUrl) {
+                  <a
+                    class="btn detail-btn"
+                    [href]="project.repoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="(lang() === 'es' ? 'Repositorio GitHub de ' : 'GitHub repository for ') + project.title"
+                    (click)="trackEvent('project-github-' + project.id, 'Proyecto GitHub: ' + project.title)"
+                  >
+                    GitHub ↗
+                  </a>
+                }
+                @if (project.demoUrl) {
+                  <a
+                    class="btn detail-btn"
+                    [href]="project.demoUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    [attr.aria-label]="(lang() === 'es' ? 'Demo en vivo de ' : 'Live demo for ') + project.title"
+                    (click)="trackEvent('project-demo-' + project.id, 'Proyecto Demo: ' + project.title)"
+                  >
+                    Demo ↗
+                  </a>
+                }
+                <button type="button" class="btn detail-btn" (click)="selectedProject.set(project)">
+                  {{ lang() === 'es' ? 'Ver detalle' : 'View details' }}
+                </button>
+              </div>
             </div>
           </article>
         }
@@ -363,6 +396,7 @@
                       [href]="cert.credentialUrl"
                       target="_blank"
                       rel="noopener noreferrer"
+                      (click)="trackEvent('cert-credential-' + cert.id, 'Credencial: ' + cert.title)"
                     >
                       {{ lang() === 'es' ? 'Ver credencial ↗' : 'Show credential ↗' }}
                     </a>
@@ -408,7 +442,13 @@
             <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:1.25rem;display:grid;gap:0.5rem;font-size:0.9rem;">
               <div class="email-row">
                 <span class="muted">Email:</span>
-                <a class="mono" [href]="'mailto:' + data.profile.email">{{ data.profile.email }}</a>
+                <a
+                  class="mono"
+                  [href]="'mailto:' + data.profile.email"
+                  (click)="trackEvent('link-email-contact', 'Clic en correo (Contacto)')"
+                >
+                  {{ data.profile.email }}
+                </a>
                 <button
                   type="button"
                   class="copy-btn"
@@ -420,8 +460,30 @@
                 </button>
               </div>
               <div><span class="muted">{{ lang() === 'es' ? 'Teléfono:' : 'Phone:' }}</span> <span class="mono">{{ data.profile.phone }}</span></div>
-              <div><span class="muted">LinkedIn:</span> <a class="mono" [href]="data.profile.linkedinUrl" target="_blank" rel="noopener noreferrer">{{ data.profile.linkedinLabel }}</a></div>
-              <div><span class="muted">GitHub:</span> <a class="mono" [href]="data.profile.githubUrl" target="_blank" rel="noopener noreferrer">{{ data.profile.githubLabel }}</a></div>
+              <div>
+                <span class="muted">LinkedIn:</span>
+                <a
+                  class="mono"
+                  [href]="data.profile.linkedinUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  (click)="trackEvent('link-linkedin-contact', 'Clic en LinkedIn (Contacto)')"
+                >
+                  {{ data.profile.linkedinLabel }}
+                </a>
+              </div>
+              <div>
+                <span class="muted">GitHub:</span>
+                <a
+                  class="mono"
+                  [href]="data.profile.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  (click)="trackEvent('link-github-contact', 'Clic en GitHub (Contacto)')"
+                >
+                  {{ data.profile.githubLabel }}
+                </a>
+              </div>
               <div><span class="muted">{{ lang() === 'es' ? 'Ubicación:' : 'Location:' }}</span> {{ data.profile.location }}</div>
             </div>
             <div style="margin-top:1.25rem;">
@@ -431,6 +493,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 download="CV_Sergio_Velasco_Desarrollador_FullStack.pdf"
+                (click)="trackEvent('cv-download-contact', 'Descarga CV PDF (Contacto)')"
               >
                 {{ lang() === 'es' ? 'Descargar CV (PDF)' : 'Download CV (PDF)' }}
               </a>
@@ -494,7 +557,44 @@
           </button>
         </div>
 
+        @if (project.imageUrl && !failedProjectImages()[project.id]) {
+          <div class="modal-image">
+            <img
+              [src]="project.imageUrl"
+              [alt]="project.imageAlt || project.title"
+              (error)="markProjectImageFailed(project.id)"
+            />
+          </div>
+        }
+
         <p class="muted" style="font-size:0.94rem;">{{ project.summary }}</p>
+
+        @if (project.demoUrl || project.repoUrl) {
+          <div class="modal-actions">
+            @if (project.demoUrl) {
+              <a
+                class="btn primary"
+                [href]="project.demoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="trackEvent('project-demo-' + project.id, 'Proyecto Demo (Modal): ' + project.title)"
+              >
+                {{ lang() === 'es' ? 'Ver demo en vivo ↗' : 'View live demo ↗' }}
+              </a>
+            }
+            @if (project.repoUrl) {
+              <a
+                class="btn"
+                [href]="project.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="trackEvent('project-github-' + project.id, 'Proyecto GitHub (Modal): ' + project.title)"
+              >
+                {{ lang() === 'es' ? 'Ver código en GitHub ↗' : 'View source on GitHub ↗' }}
+              </a>
+            }
+          </div>
+        }
 
         <div class="arch-box">
           <p class="mono accent" style="font-size:0.75rem;margin:0 0 0.35rem;">
@@ -522,8 +622,8 @@
   <footer class="container footer">
     <p style="margin:0;">
       © 2026 {{ data.profile.fullName }}
-      <span> · <a [href]="data.profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a></span>
-      <span> · <a [href]="data.profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+      <span> · <a [href]="data.profile.githubUrl" target="_blank" rel="noopener noreferrer" (click)="trackEvent('link-github-footer', 'Clic en GitHub (Footer)')">GitHub</a></span>
+      <span> · <a [href]="data.profile.linkedinUrl" target="_blank" rel="noopener noreferrer" (click)="trackEvent('link-linkedin-footer', 'Clic en LinkedIn (Footer)')">LinkedIn</a></span>
     </p>
     <p style="margin:0;">
       <span>{{ data.profile.location }}</span>

@@ -52,7 +52,11 @@ public final class PortfolioDTOs {
             String summary,
             String architectureNote,
             List<String> deliverables,
-            List<String> stack
+            List<String> stack,
+            String repoUrl,
+            String demoUrl,
+            String imageUrl,
+            String imageAlt
     ) {}
 
     public record SkillCategoryDTO(String id, String title, List<String> items) {}

@@ -48,6 +48,10 @@ export interface ProjectDTO {
   architectureNote: string;
   deliverables: string[];
   stack: string[];
+  repoUrl?: string;
+  demoUrl?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface SkillCategoryDTO {

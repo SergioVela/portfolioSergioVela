@@ -40,7 +40,7 @@ export interface ExperienceDTO {
 
 export interface ProjectDTO {
   id: string;
-  category: 'banking' | 'cloud' | 'fullstack';
+  category: 'banking' | 'cloud' | 'fullstack' | 'mobile' | 'ai' | 'personal' | (string & {});
   categoryLabel: string;
   status: string;
   title: string;
@@ -49,6 +49,10 @@ export interface ProjectDTO {
   architectureNote: string;
   deliverables: string[];
   stack: string[];
+  repoUrl?: string;
+  demoUrl?: string;
+  imageUrl?: string;
+  imageAlt?: string;
 }
 
 export interface SkillCategoryDTO {

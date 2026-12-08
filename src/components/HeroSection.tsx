@@ -1,6 +1,7 @@
 import {ArrowDownToLine, Moon, Sun} from 'lucide-react';
 import {useState} from 'react';
 import type {HighlightMetric, Language, ProfileDTO, Theme} from '../types/portfolio';
+import {trackEvent} from '../utils/analytics';
 import {SpotlightCard} from './SpotlightCard';
 
 interface HeroSectionProps {
@@ -131,6 +132,8 @@ export function HeroSection({
                 href={profile.cvPdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                download="CV_Sergio_Velasco_Desarrollador_FullStack.pdf"
+                onClick={() => trackEvent('cv-download-hero', 'Descarga CV PDF (Hero)')}
                 className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-transparent px-3 py-2.5 text-sm font-medium text-[var(--muted)] no-underline transition-colors duration-150 hover:text-[var(--text)]"
               >
                 <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />

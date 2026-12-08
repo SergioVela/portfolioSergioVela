@@ -133,7 +133,11 @@ public class PortfolioService {
                                         "Reportes regulatorios Excel y PDF",
                                         "Garantías hipotecarias, pólizas y scripts multi-cliente"
                                 ),
-                                List.of("Java", "SQL", "Stored Procedures", "JSP", "JavaScript")
+                                List.of("Java", "SQL", "Stored Procedures", "JSP", "JavaScript"),
+                                null,
+                                null,
+                                null,
+                                null
                         ),
                         new ProjectDTO(
                                 "aws-onboarding",
@@ -148,7 +152,11 @@ public class PortfolioService {
                                         "Migración completa a AWS (ECR, CodeBuild, CodeCommit, S3, RDS)",
                                         "Integración con API SMS, Buró de Crédito y Círculo de Crédito"
                                 ),
-                                List.of("AWS", "Docker", "CI/CD", "Spring Boot", "NestJS")
+                                List.of("AWS", "Docker", "CI/CD", "Spring Boot", "NestJS"),
+                                null,
+                                null,
+                                null,
+                                null
                         ),
                         new ProjectDTO(
                                 "angular-android-ecosystem",
@@ -164,7 +172,11 @@ public class PortfolioService {
                                         "Front-end en Angular + TypeScript",
                                         "App Android online-offline con SQLite, Retrofit y Bluetooth"
                                 ),
-                                List.of("Java", "Spring Boot", "Angular", "TypeScript", "Android", "SQLite")
+                                List.of("Java", "Spring Boot", "Angular", "TypeScript", "Android", "SQLite"),
+                                null,
+                                null,
+                                null,
+                                null
                         )
                 ),
                 List.of(
@@ -289,7 +301,11 @@ public class PortfolioService {
                                 "Multi-currency engine (base currency & USD) with exchange rate validation and Excel/PDF regulatory reports.",
                                 "SQL stored procedures paired with Java services and JSP views.",
                                 List.of("Exchange rate validation", "Excel/PDF regulatory reports", "Credit guarantee modules"),
-                                List.of("Java", "SQL", "Stored Procedures", "JSP", "JavaScript")
+                                List.of("Java", "SQL", "Stored Procedures", "JSP", "JavaScript"),
+                                null,
+                                null,
+                                null,
+                                null
                         ),
                         new ProjectDTO(
                                 "aws-onboarding",
@@ -301,7 +317,11 @@ public class PortfolioService {
                                 "Migrated on-premise services to AWS and built internal onboarding with Docker and CI/CD.",
                                 "Containerized pipelines using ECR, CodeBuild, CodeCommit, S3, and RDS.",
                                 List.of("AWS cloud migration", "SMS API, Buró & Círculo de Crédito integrations"),
-                                List.of("AWS", "Docker", "CI/CD", "Spring Boot", "NestJS")
+                                List.of("AWS", "Docker", "CI/CD", "Spring Boot", "NestJS"),
+                                null,
+                                null,
+                                null,
+                                null
                         ),
                         new ProjectDTO(
                                 "angular-android-ecosystem",
@@ -313,7 +333,11 @@ public class PortfolioService {
                                 "REST microservices in Java Spring Boot & NestJS serving Angular web portals and offline Android apps.",
                                 "Android MVP architecture with SQLite, Retrofit, and Bluetooth.",
                                 List.of("Spring Boot & NestJS REST microservices", "Angular TypeScript front-end", "Offline Android app"),
-                                List.of("Java", "Spring Boot", "Angular", "TypeScript", "Android", "SQLite")
+                                List.of("Java", "Spring Boot", "Angular", "TypeScript", "Android", "SQLite"),
+                                null,
+                                null,
+                                null,
+                                null
                         )
                 ),
                 List.of(

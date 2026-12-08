@@ -175,6 +175,8 @@ export const PORTFOLIO_FALLBACK: Record<Language, PortfolioDTO> = {
           'Preparado para conectar Spring Boot 3 REST API',
         ],
         stack: ['Angular 20', 'TypeScript', 'Spring Boot 3', 'GitHub Pages'],
+        repoUrl: 'https://github.com/SergioVela/portfolioSergioVela',
+        demoUrl: 'https://sergiovela.github.io/portfolioSergioVela/',
       },
     ],
     skillCategories: [
@@ -465,6 +467,8 @@ export const PORTFOLIO_FALLBACK: Record<Language, PortfolioDTO> = {
           'PortfolioService automatically uses local CV fallback when no backend URL is configured.',
         deliverables: ['GitHub Pages static deployment', 'Typed Angular service', 'Spring Boot 3 ready'],
         stack: ['Angular 20', 'TypeScript', 'Spring Boot 3', 'GitHub Pages'],
+        repoUrl: 'https://github.com/SergioVela/portfolioSergioVela',
+        demoUrl: 'https://sergiovela.github.io/portfolioSergioVela/',
       },
     ],
     skillCategories: [

@@ -179,6 +179,8 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDTO> = {
           'Controlador Java Spring Boot 3 con @RestController, CORS y DTO records',
         ],
         stack: ['Angular 20', 'Spring Boot 3', 'TypeScript', 'REST API', 'Java 21'],
+        repoUrl: 'https://github.com/SergioVela/portfolioSergioVela',
+        demoUrl: 'https://sergiovela.github.io/portfolioSergioVela/',
       },
     ],
     skillCategories: [
@@ -497,6 +499,8 @@ export const PORTFOLIO_DATA: Record<Language, PortfolioDTO> = {
           'Spring Boot 3 @RestController, CORS config & Java record DTOs',
         ],
         stack: ['Angular 20', 'Spring Boot 3', 'TypeScript', 'REST API', 'Java 21'],
+        repoUrl: 'https://github.com/SergioVela/portfolioSergioVela',
+        demoUrl: 'https://sergiovela.github.io/portfolioSergioVela/',
       },
     ],
     skillCategories: [
