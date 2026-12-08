@@ -159,3 +159,70 @@
     radial-gradient(28rem 16rem at 0% 100%, color-mix(in srgb, var(--mint) 12%, transparent), transparent 70%),
     var(--surface);
 }
+
+@media print {
+  @page {
+    margin: 1.4cm;
+  }
+
+  :root,
+  .dark {
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-2: #f8fafc !important;
+    --border: #d5dce6 !important;
+    --text: #0f172a !important;
+    --muted: #475569 !important;
+    --accent: #3730a3 !important;
+    --accent-text: #ffffff !important;
+    --mint: #0f766e !important;
+    --spot: transparent !important;
+    --code-key: #3730a3 !important;
+    --code-str: #92400e !important;
+    --code-type: #0f766e !important;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    min-height: auto !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  section {
+    padding-block: 0.85rem !important;
+  }
+
+  .spotlight-card,
+  .contact-banner-surface {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #d5dce6 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .spotlight-card::before {
+    display: none !important;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+
+  a {
+    color: #1e293b !important;
+    text-decoration: none;
+  }
+}

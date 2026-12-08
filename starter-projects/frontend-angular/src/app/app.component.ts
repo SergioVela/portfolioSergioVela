@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { SpotlightDirective } from './directives/spotlight.directive';
-import { CertificationDTO, ContactRequestDTO, Language, ProjectDTO } from './models/portfolio.model';
+import { CertificationDTO, ContactRequestDTO, Language, LinkedInPostDTO, ProjectDTO } from './models/portfolio.model';
 import { AnalyticsService } from './services/analytics.service';
 import { PortfolioService } from './services/portfolio.service';
 
@@ -15,6 +16,7 @@ import { PortfolioService } from './services/portfolio.service';
 export class AppComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);
   private readonly analyticsService = inject(AnalyticsService);
+  private readonly sanitizer = inject(DomSanitizer);
 
   readonly lang = signal<Language>('es');
   readonly isDark = signal<boolean>(true);
@@ -23,12 +25,16 @@ export class AppComponent implements OnInit {
   readonly projectFilter = signal<string>('all');
   readonly skillFilter = signal<string>('all');
   readonly certificationFilter = signal<string>('all');
+  readonly postTopicFilter = signal<string>('all');
   readonly activeCodeTab = signal<'spring' | 'sql'>('spring');
   readonly selectedProject = signal<ProjectDTO | null>(null);
   readonly mobileMenuOpen = signal<boolean>(false);
   readonly copiedEmail = signal<boolean>(false);
+  readonly shareStatus = signal<'idle' | 'shared' | 'copied'>('idle');
   readonly failedProjectImages = signal<Record<string, boolean>>({});
+  private readonly safeEmbedCache = new Map<string, SafeResourceUrl>();
   private copyTimer?: ReturnType<typeof setTimeout>;
+  private shareTimer?: ReturnType<typeof setTimeout>;
 
   readonly projectCategories = computed(() => {
     const projects = this.portfolio()?.projects ?? [];
@@ -87,6 +93,77 @@ export class AppComponent implements OnInit {
     if (filter === 'all') return certs;
     return certs.filter((cert) => cert.issuer === filter);
   });
+
+  readonly resolvedLinkedinPosts = computed(() => {
+    const posts: LinkedInPostDTO[] = this.portfolio()?.linkedinPosts ?? [];
+    return posts
+      .map((post) => ({
+        ...post,
+        safeEmbedUrl: this.getSafeLinkedInEmbedUrl(post.embedUrl),
+      }))
+      .filter((post): post is LinkedInPostDTO & { safeEmbedUrl: SafeResourceUrl } => Boolean(post.safeEmbedUrl));
+  });
+
+  readonly postTopics = computed(() =>
+    Array.from(new Set(this.resolvedLinkedinPosts().map((post) => post.topic).filter(Boolean)))
+  );
+
+  readonly filteredLinkedinPosts = computed(() => {
+    const posts = this.resolvedLinkedinPosts();
+    const filter = this.postTopicFilter();
+    if (filter === 'all') return posts;
+    return posts.filter((post) => post.topic === filter);
+  });
+
+  private getSafeLinkedInEmbedUrl(rawInput: string): SafeResourceUrl | null {
+    const trimmed = rawInput?.trim();
+    if (!trimmed) return null;
+
+    let candidate = trimmed;
+    if (trimmed.toLowerCase().includes('<iframe')) {
+      const match = trimmed.match(/src\s*=\s*["']([^"']+)["']/i);
+      if (!match?.[1]) return null;
+      candidate = match[1].trim();
+    }
+
+    let resolved: string | null = null;
+    const urnMatch = candidate.match(/^(urn:li:(?:share|activity|ugcPost):[A-Za-z0-9_-]+)$/i);
+    if (urnMatch) {
+      resolved = `https://www.linkedin.com/embed/feed/update/${urnMatch[1]}?collapsed=1`;
+    } else {
+      try {
+        const parsed = new URL(candidate);
+        if (
+          parsed.protocol === 'https:' &&
+          (parsed.hostname === 'www.linkedin.com' || parsed.hostname === 'linkedin.com')
+        ) {
+          if (parsed.pathname.startsWith('/embed/')) {
+            resolved = parsed.toString();
+          } else {
+            const postMatch =
+              parsed.pathname.match(/-activity-(\d+)/) ||
+              parsed.pathname.match(/(urn:li:(?:share|activity|ugcPost):[A-Za-z0-9_-]+)/i);
+            if (postMatch?.[1]) {
+              const value = postMatch[1];
+              const urn = value.startsWith('urn:li:') ? value : `urn:li:activity:${value}`;
+              resolved = `https://www.linkedin.com/embed/feed/update/${urn}?collapsed=1`;
+            }
+          }
+        }
+      } catch {
+        return null;
+      }
+    }
+
+    if (!resolved) return null;
+
+    const cached = this.safeEmbedCache.get(resolved);
+    if (cached) return cached;
+
+    const safe = this.sanitizer.bypassSecurityTrustResourceUrl(resolved);
+    this.safeEmbedCache.set(resolved, safe);
+    return safe;
+  }
 
   contactForm: ContactRequestDTO = {
     name: '',
@@ -161,6 +238,55 @@ export class AppComponent implements OnInit {
       this.copyTimer = setTimeout(() => this.copiedEmail.set(false), 2000);
     } catch {
       // Ignore clipboard permission errors
+    }
+  }
+
+  async sharePortfolio(): Promise<void> {
+    const profile = this.portfolio()?.profile;
+    const url = `${window.location.origin}${window.location.pathname}`;
+    const title = `${profile?.fullName || 'Sergio Velasco'} — Full-Stack Developer`;
+    const text =
+      this.lang() === 'es'
+        ? 'Portafolio profesional de Sergio Velasco (Java · Spring Boot · Angular · SQL · AWS)'
+        : 'Sergio Velasco — Full-Stack Developer Portfolio (Java · Spring Boot · Angular · SQL · AWS)';
+
+    const setFeedback = (state: 'shared' | 'copied') => {
+      this.shareStatus.set(state);
+      if (this.shareTimer) clearTimeout(this.shareTimer);
+      this.shareTimer = setTimeout(() => this.shareStatus.set('idle'), 2200);
+    };
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, text, url });
+        this.trackEvent('portfolio-share-native', 'Portafolio compartido (menú nativo)');
+        setFeedback('shared');
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          return;
+        }
+        // Fall through to clipboard fallback if native share is unsupported in this context
+      }
+    }
+
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const helper = document.createElement('textarea');
+        helper.value = url;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+      }
+      this.trackEvent('portfolio-share-copy', 'Enlace de portafolio copiado');
+      setFeedback('copied');
+    } catch {
+      // Ignore clipboard errors
     }
   }
 

@@ -110,7 +110,7 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
   const filteredFiles = starterFiles.filter((file) => file.project === starterProjectFilter);
 
   return (
-    <section id="spring-api" className="py-14 sm:py-18">
+    <section id="spring-api" className="py-14 sm:py-18 print:hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>

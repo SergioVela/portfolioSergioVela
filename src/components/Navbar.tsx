@@ -13,13 +13,14 @@ const NAV_ITEMS: Array<{id: string; es: string; en: string}> = [
   {id: 'proyectos', es: 'Proyectos', en: 'Projects'},
   {id: 'habilidades', es: 'Habilidades', en: 'Skills'},
   {id: 'certificaciones', es: 'Certificaciones', en: 'Certifications'},
+  {id: 'publicaciones', es: 'Publicaciones', en: 'Posts'},
 ];
 
 export function Navbar({lang, activeSection}: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-lg">
+    <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] backdrop-blur-lg print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
         <a
           href="#inicio"
@@ -28,7 +29,7 @@ export function Navbar({lang, activeSection}: NavbarProps) {
           Sergio Velasco
         </a>
 
-        <nav aria-label={lang === 'es' ? 'Secciones principales' : 'Main sections'} className="hidden items-center gap-6 lg:flex">
+        <nav aria-label={lang === 'es' ? 'Secciones principales' : 'Main sections'} className="hidden items-center gap-5 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (

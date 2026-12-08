@@ -69,7 +69,7 @@ a { color: var(--accent); }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 0.75rem; }
 .brand { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
-.nav { display: none; gap: 1.15rem; }
+.nav { display: none; gap: 0.95rem; }
 @media (min-width: 60rem) { .nav { display: flex; } }
 .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; white-space: nowrap; }
 .nav a:hover { color: var(--text); }
@@ -314,6 +314,33 @@ section { padding-block: 2.5rem; }
 .cert-meta { margin: 0.35rem 0 0; font-size: 0.78rem; word-break: break-word; }
 .cert-skills { border-top: 1px solid var(--border); padding-top: 0.65rem; margin: 0.75rem 0 0; font-size: 0.78rem; }
 
+.linkedin-post-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+.linkedin-embed-frame {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  overflow: hidden;
+}
+.linkedin-embed-frame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.linkedin-empty-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
 .contact-card {
   background:
     radial-gradient(36rem 18rem at 92% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%),
@@ -357,6 +384,26 @@ input, textarea {
 }
 label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.35rem; }
 
+.btn.copied {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+.project-stack {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+}
+
 .footer {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
   border-top: 1px solid var(--border); padding-block: 1.5rem 2.5rem; font-size: 0.8rem; color: var(--muted);
@@ -366,3 +413,118 @@ label { display: block; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.3
 .muted { color: var(--muted); }
 .mint { color: var(--mint); }
 .accent { color: var(--accent); }
+
+@media print {
+  @page {
+    margin: 1.4cm;
+  }
+
+  :root,
+  .dark {
+    --bg: #ffffff !important;
+    --surface: #ffffff !important;
+    --surface-2: #f8fafc !important;
+    --border: #d5dce6 !important;
+    --text: #0f172a !important;
+    --muted: #475569 !important;
+    --accent: #3730a3 !important;
+    --accent-text: #ffffff !important;
+    --mint: #0f766e !important;
+    --spot: transparent !important;
+    --code-key: #3730a3 !important;
+    --code-str: #92400e !important;
+    --code-type: #0f766e !important;
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .header,
+  .mobile-drawer,
+  .ambient-bg,
+  .hero::after,
+  .utility-bar .controls,
+  .segmented,
+  .btn,
+  .copy-btn,
+  .project-actions,
+  .contact-actions,
+  .modal-backdrop,
+  #publicaciones,
+  #contacto form {
+    display: none !important;
+  }
+
+  section {
+    padding-block: 0.85rem !important;
+  }
+
+  .hero {
+    padding-top: 0 !important;
+  }
+
+  .utility-bar {
+    margin-bottom: 1rem !important;
+    padding-bottom: 0.6rem !important;
+  }
+
+  .card {
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-color: #d5dce6 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .card::before {
+    display: none !important;
+  }
+
+  h1, h2, h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .project-stack {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  .brand-showcase {
+    max-height: 9rem;
+    background: #0f172a !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .brand-showcase img {
+    max-height: 9rem;
+  }
+
+  .issuer-badge {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .code-pre {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  a {
+    color: #1e293b !important;
+    text-decoration: none;
+  }
+
+  .footer {
+    padding-block: 0.85rem 0 !important;
+  }
+}

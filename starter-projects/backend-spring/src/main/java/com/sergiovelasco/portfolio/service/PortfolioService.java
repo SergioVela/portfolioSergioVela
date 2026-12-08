@@ -197,6 +197,7 @@ public class PortfolioService {
                         new CertificationDTO("google-gemini-devops", "Gemini for DevOps Engineers", "Google", "google", "Sep 2025", "18026760", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/18026760", "Insignia enfocada en la integración de IA generativa con flujos DevOps, gestión cloud y Google Kubernetes Engine (GKE).", List.of("Google Kubernetes Engine (GKE)", "Cloud Management", "Gemini", "DevOps")),
                         new CertificationDTO("mongodb-rag-apps", "Building RAG Apps Using MongoDB", "MongoDB", "mongodb", "May 2025", null, "https://www.credly.com/badges/51e4cc1a-a5e2-4b53-b757-a5ed16602e14/linked_in_profile", "Desarrollo de aplicaciones de generación aumentada por recuperación (RAG) utilizando búsqueda vectorial y MongoDB.", List.of("RAG", "MongoDB", "Vector Search"))
                 ),
+                List.of(),
                 new EducationDTO(
                         "Ingeniería en Sistemas Computacionales",
                         "Especialidad en Tecnologías Emergentes",
@@ -358,6 +359,7 @@ public class PortfolioService {
                         new CertificationDTO("google-gemini-devops", "Gemini for DevOps Engineers", "Google", "google", "Sep 2025", "18026760", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/18026760", "Google Cloud badge validating skills in integrating generative AI with DevOps workflows, cloud management, and Google Kubernetes Engine (GKE).", List.of("Google Kubernetes Engine (GKE)", "Cloud Management", "Gemini", "DevOps")),
                         new CertificationDTO("mongodb-rag-apps", "Building RAG Apps Using MongoDB", "MongoDB", "mongodb", "May 2025", null, "https://www.credly.com/badges/51e4cc1a-a5e2-4b53-b757-a5ed16602e14/linked_in_profile", "Building Retrieval-Augmented Generation (RAG) applications powered by vector search and MongoDB.", List.of("RAG", "MongoDB", "Vector Search"))
                 ),
+                List.of(),
                 new EducationDTO(
                         "B.S. in Computer Systems Engineering",
                         "Major in Emerging Technologies",

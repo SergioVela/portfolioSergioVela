@@ -122,7 +122,7 @@ export function CertificationsSection({lang, certifications}: CertificationsSect
           <div
             role="group"
             aria-label={lang === 'es' ? 'Filtrar certificaciones por emisor' : 'Filter certifications by issuer'}
-            className="inline-flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1"
+            className="inline-flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 print:hidden"
           >
             <button
               type="button"
@@ -178,7 +178,7 @@ export function CertificationsSection({lang, certifications}: CertificationsSect
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackEvent(`cert-credential-${cert.id}`, `Credencial: ${cert.title}`)}
-                        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] no-underline transition-colors duration-150 hover:border-[var(--accent)]"
+                        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-semibold text-[var(--text)] no-underline transition-colors duration-150 hover:border-[var(--accent)] print:hidden"
                       >
                         <span>{lang === 'es' ? 'Ver credencial' : 'Show credential'}</span>
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

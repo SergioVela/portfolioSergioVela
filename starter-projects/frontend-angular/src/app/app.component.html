@@ -9,6 +9,7 @@
       <a href="#proyectos">{{ lang() === 'es' ? 'Proyectos' : 'Projects' }}</a>
       <a href="#habilidades">{{ lang() === 'es' ? 'Habilidades' : 'Skills' }}</a>
       <a href="#certificaciones">{{ lang() === 'es' ? 'Certificaciones' : 'Certifications' }}</a>
+      <a href="#publicaciones">{{ lang() === 'es' ? 'Publicaciones' : 'Posts' }}</a>
     </nav>
     <div style="display:flex;align-items:center;gap:0.5rem;">
       <a class="btn primary" href="#contacto">{{ lang() === 'es' ? 'Contacto' : 'Contact' }}</a>
@@ -30,6 +31,7 @@
       <a href="#proyectos" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Proyectos' : 'Projects' }}</a>
       <a href="#habilidades" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Habilidades' : 'Skills' }}</a>
       <a href="#certificaciones" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Certificaciones' : 'Certifications' }}</a>
+      <a href="#publicaciones" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Publicaciones' : 'Posts' }}</a>
     </nav>
   }
 </header>
@@ -76,6 +78,25 @@
             >
               {{ lang() === 'es' ? 'CV en PDF' : 'CV PDF' }}
             </a>
+            <button
+              type="button"
+              class="btn ghost"
+              [class.copied]="shareStatus() !== 'idle'"
+              (click)="sharePortfolio()"
+              [attr.aria-label]="lang() === 'es' ? 'Compartir portafolio' : 'Share portfolio'"
+            >
+              @switch (shareStatus()) {
+                @case ('shared') {
+                  {{ lang() === 'es' ? 'Compartido ✓' : 'Shared ✓' }}
+                }
+                @case ('copied') {
+                  {{ lang() === 'es' ? 'Enlace copiado ✓' : 'Link copied ✓' }}
+                }
+                @default {
+                  {{ lang() === 'es' ? 'Compartir ↗' : 'Share ↗' }}
+                }
+              }
+            </button>
           </div>
         </div>
 
@@ -260,7 +281,7 @@
               <p class="muted" style="font-size:0.92rem;">{{ project.summary }}</p>
             </div>
             <div class="project-footer">
-              <p class="mono muted" style="margin:0;min-width:0;flex:1;font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <p class="mono muted project-stack">
                 {{ project.stack.join(' · ') }}
               </p>
               <div class="project-actions">
@@ -427,6 +448,108 @@
       </div>
     </section>
 
+    <section id="publicaciones">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" style="margin-bottom:0.35rem;">
+            {{ lang() === 'es' ? 'Publicaciones en LinkedIn' : 'LinkedIn Posts' }}
+          </h2>
+          <p class="muted" style="margin:0;font-size:0.92rem;">
+            {{ lang() === 'es'
+              ? 'Publicaciones destacadas y contenido técnico incrustado directamente desde LinkedIn.'
+              : 'Featured technical updates and posts embedded directly from LinkedIn.' }}
+          </p>
+        </div>
+
+        @if (postTopics().length) {
+          <div class="segmented">
+            <button type="button" [class.active]="postTopicFilter() === 'all'" (click)="postTopicFilter.set('all')">
+              {{ lang() === 'es' ? 'Todas' : 'All' }}
+            </button>
+            @for (topic of postTopics(); track topic) {
+              <button type="button" [class.active]="postTopicFilter() === topic" (click)="postTopicFilter.set(topic)">
+                {{ topic }}
+              </button>
+            }
+          </div>
+        } @else {
+          <a
+            class="btn detail-btn"
+            [href]="data.profile.linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            (click)="trackEvent('link-linkedin-posts-header', 'Clic en LinkedIn (Publicaciones)')"
+          >
+            {{ lang() === 'es' ? 'Ver perfil en LinkedIn ↗' : 'View LinkedIn profile ↗' }}
+          </a>
+        }
+      </div>
+
+      @if (filteredLinkedinPosts().length) {
+        <div class="grid-2">
+          @for (post of filteredLinkedinPosts(); track post.id) {
+            <article class="card">
+              <div class="linkedin-post-head">
+                <div style="min-width:0;flex:1;">
+                  <p class="mono mint" style="font-size:0.78rem;margin:0 0 0.2rem;">
+                    {{ post.topic }}
+                    @if (post.publishedAt) {
+                      <span class="muted"> · {{ post.publishedAt }}</span>
+                    }
+                  </p>
+                  <h3 style="font-size:1.05rem;margin:0;">{{ post.title }}</h3>
+                </div>
+                @if (post.postUrl) {
+                  <a
+                    class="btn detail-btn"
+                    [href]="post.postUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    (click)="trackEvent('linkedin-post-' + post.id, 'Post LinkedIn: ' + post.title)"
+                  >
+                    {{ lang() === 'es' ? 'Abrir ↗' : 'Open ↗' }}
+                  </a>
+                }
+              </div>
+
+              <div class="linkedin-embed-frame">
+                <iframe
+                  [src]="post.safeEmbedUrl"
+                  [title]="post.title"
+                  [attr.height]="post.height || 480"
+                  loading="lazy"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"
+                ></iframe>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="card linkedin-empty-card">
+          <div>
+            <h3 style="font-size:1.1rem;margin:0 0 0.35rem;">
+              {{ lang() === 'es' ? 'Vitrina lista para embeds de LinkedIn' : 'Showcase ready for LinkedIn embeds' }}
+            </h3>
+            <p class="muted" style="margin:0;font-size:0.92rem;max-width:44rem;">
+              {{ lang() === 'es'
+                ? 'Esta sección acepta el código <iframe> oficial de LinkedIn (o la URL/URN de cada publicación) y los muestra en un grid responsivo de dos columnas.'
+                : 'This section renders official LinkedIn <iframe> embeds (or post URLs/URNs) in a responsive two-column grid.' }}
+            </p>
+          </div>
+          <a
+            class="btn primary"
+            [href]="data.profile.linkedinUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            (click)="trackEvent('link-linkedin-posts-cta', 'Clic en LinkedIn (Vitrina publicaciones)')"
+          >
+            {{ lang() === 'es' ? 'Ir a mi LinkedIn ↗' : 'Visit LinkedIn ↗' }}
+          </a>
+        </div>
+      }
+    </section>
+
     <section id="contacto">
       <div class="card contact-card">
         <div class="grid-2" style="gap:2rem;">
@@ -486,7 +609,7 @@
               </div>
               <div><span class="muted">{{ lang() === 'es' ? 'Ubicación:' : 'Location:' }}</span> {{ data.profile.location }}</div>
             </div>
-            <div style="margin-top:1.25rem;">
+            <div class="contact-actions">
               <a
                 class="btn"
                 [href]="data.profile.cvPdfUrl || 'CV_Sergio_Velasco_Desarrollador_FullStack.pdf'"
@@ -497,6 +620,25 @@
               >
                 {{ lang() === 'es' ? 'Descargar CV (PDF)' : 'Download CV (PDF)' }}
               </a>
+              <button
+                type="button"
+                class="btn"
+                [class.copied]="shareStatus() !== 'idle'"
+                (click)="sharePortfolio()"
+                [attr.aria-label]="lang() === 'es' ? 'Compartir portafolio' : 'Share portfolio'"
+              >
+                @switch (shareStatus()) {
+                  @case ('shared') {
+                    {{ lang() === 'es' ? 'Compartido ✓' : 'Shared ✓' }}
+                  }
+                  @case ('copied') {
+                    {{ lang() === 'es' ? 'Enlace copiado ✓' : 'Link copied ✓' }}
+                  }
+                  @default {
+                    {{ lang() === 'es' ? 'Compartir portafolio' : 'Share portfolio' }}
+                  }
+                }
+              </button>
             </div>
           </div>
 

@@ -83,6 +83,16 @@ public final class PortfolioDTOs {
             List<String> skills
     ) {}
 
+    public record LinkedInPostDTO(
+            String id,
+            String title,
+            String topic,
+            String publishedAt,
+            String embedUrl,
+            String postUrl,
+            Integer height
+    ) {}
+
     public record PortfolioDTO(
             String lang,
             String apiContractVersion,
@@ -92,6 +102,7 @@ public final class PortfolioDTOs {
             List<ProjectDTO> projects,
             List<SkillCategoryDTO> skillCategories,
             List<CertificationDTO> certifications,
+            List<LinkedInPostDTO> linkedinPosts,
             EducationDTO education,
             List<LanguageProficiencyDTO> languages
     ) {}

@@ -86,6 +86,16 @@ export interface CertificationDTO {
   skills: string[];
 }
 
+export interface LinkedInPostDTO {
+  id: string;
+  title: string;
+  topic: string;
+  publishedAt?: string;
+  embedUrl: string;
+  postUrl?: string;
+  height?: number;
+}
+
 export interface PortfolioDTO {
   lang: Language;
   profile: ProfileDTO;
@@ -94,6 +104,7 @@ export interface PortfolioDTO {
   projects: ProjectDTO[];
   skillCategories: SkillCategoryDTO[];
   certifications: CertificationDTO[];
+  linkedinPosts?: LinkedInPostDTO[];
   education: EducationDTO;
   languages: LanguageProficiencyDTO[];
   apiContractVersion: string;

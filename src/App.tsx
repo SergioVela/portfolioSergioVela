@@ -4,6 +4,7 @@ import {CertificationsSection} from './components/CertificationsSection';
 import {ContactSection} from './components/ContactSection';
 import {ExperienceSection} from './components/ExperienceSection';
 import {HeroSection} from './components/HeroSection';
+import {LinkedInPostsSection} from './components/LinkedInPostsSection';
 import {Navbar} from './components/Navbar';
 import {ProjectsSection} from './components/ProjectsSection';
 import {SkillsSection} from './components/SkillsSection';
@@ -70,6 +71,7 @@ export default function App() {
       'proyectos',
       'habilidades',
       'certificaciones',
+      'publicaciones',
       'spring-api',
       'contacto',
     ];
@@ -100,11 +102,11 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen">
-      <div className="ambient-backdrop pointer-events-none fixed inset-0 -z-20" aria-hidden="true" />
+      <div className="ambient-backdrop pointer-events-none fixed inset-0 -z-20 print:hidden" aria-hidden="true" />
 
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--bg)]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-[var(--text)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--bg)] print:hidden"
       >
         {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
       </a>
@@ -135,6 +137,12 @@ export default function App() {
         <SkillsSection lang={lang} skillCategories={portfolio.skillCategories} />
 
         <CertificationsSection lang={lang} certifications={portfolio.certifications} />
+
+        <LinkedInPostsSection
+          lang={lang}
+          posts={portfolio.linkedinPosts ?? []}
+          linkedinUrl={portfolio.profile.linkedinUrl}
+        />
 
         <SpringIntegrationSection lang={lang} />
 

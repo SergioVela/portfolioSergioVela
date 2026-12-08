@@ -78,7 +78,7 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
           <div
             role="group"
             aria-label={lang === 'es' ? 'Filtrar proyectos' : 'Filter projects'}
-            className="flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1"
+            className="flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 print:hidden"
           >
             {filters.map((item) => (
               <button
@@ -128,11 +128,11 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
               </div>
 
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
-                <p className="m-0 min-w-0 flex-1 truncate font-mono text-xs text-[var(--muted)]">
+                <p className="m-0 min-w-0 flex-1 truncate font-mono text-xs text-[var(--muted)] print:whitespace-normal print:overflow-visible print:text-clip">
                   {project.stack.join(' · ')}
                 </p>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                <div className="flex shrink-0 flex-wrap items-center gap-2 print:hidden">
                   {project.repoUrl && (
                     <a
                       href={project.repoUrl}
@@ -193,7 +193,7 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm print:hidden"
           onClick={() => setSelectedProject(null)}
         >
           <div

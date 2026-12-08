@@ -304,6 +304,7 @@ export const PORTFOLIO_FALLBACK: Record<Language, PortfolioDTO> = {
         skills: ['RAG', 'MongoDB', 'Vector Search'],
       },
     ],
+    linkedinPosts: [],
     education: {
       degree: 'Ingeniería en Sistemas Computacionales',
       specialty: 'Especialidad en Tecnologías Emergentes',
@@ -596,6 +597,7 @@ export const PORTFOLIO_FALLBACK: Record<Language, PortfolioDTO> = {
         skills: ['RAG', 'MongoDB', 'Vector Search'],
       },
     ],
+    linkedinPosts: [],
     education: {
       degree: 'B.S. in Computer Systems Engineering',
       specialty: 'Major in Emerging Technologies',

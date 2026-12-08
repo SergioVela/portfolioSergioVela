@@ -1,8 +1,9 @@
-import {ArrowDownToLine, Check, Copy, Send} from 'lucide-react';
+import {ArrowDownToLine, Check, Copy, Send, Share2} from 'lucide-react';
 import {type FormEvent, useState} from 'react';
 import {portfolioApi} from '../services/portfolioApi';
 import type {ContactResponseDTO, Language, ProfileDTO} from '../types/portfolio';
 import {trackEvent} from '../utils/analytics';
+import {sharePortfolio} from '../utils/sharePortfolio';
 
 interface ContactSectionProps {
   lang: Language;
@@ -15,6 +16,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied'>('idle');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [receipt, setReceipt] = useState<ContactResponseDTO | null>(null);
@@ -27,6 +29,14 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
       window.setTimeout(() => setCopiedEmail(false), 1800);
     } catch {
       // Clipboard API fallback omitted intentionally
+    }
+  }
+
+  async function handleShare() {
+    const result = await sharePortfolio(lang, profile.fullName);
+    if (result === 'shared' || result === 'copied') {
+      setShareState(result);
+      window.setTimeout(() => setShareState('idle'), 2200);
     }
   }
 
@@ -93,7 +103,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                         type="button"
                         onClick={handleCopyEmail}
                         aria-label={lang === 'es' ? 'Copiar correo' : 'Copy email'}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--accent)]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--accent)] print:hidden"
                       >
                         {copiedEmail ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                       </button>
@@ -144,7 +154,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-6 flex flex-wrap gap-3 print:hidden">
                 <a
                   href={`mailto:${profile.email}`}
                   onClick={() => trackEvent('link-email-cta', 'Clic en correo directo (Contacto)')}
@@ -163,12 +173,41 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                   <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
                   <span>{lang === 'es' ? 'CV en PDF' : 'CV PDF'}</span>
                 </a>
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  aria-label={lang === 'es' ? 'Compartir portafolio' : 'Share portfolio'}
+                  className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors duration-150 ${
+                    shareState !== 'idle'
+                      ? 'border-[var(--mint)] bg-[var(--surface)] text-[var(--mint)]'
+                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--accent)]'
+                  }`}
+                >
+                  {shareState !== 'idle' ? (
+                    <Check className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <Share2 className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>
+                    {shareState === 'shared'
+                      ? lang === 'es'
+                        ? 'Compartido'
+                        : 'Shared'
+                      : shareState === 'copied'
+                        ? lang === 'es'
+                          ? 'Enlace copiado'
+                          : 'Link copied'
+                        : lang === 'es'
+                          ? 'Compartir portafolio'
+                          : 'Share portfolio'}
+                  </span>
+                </button>
               </div>
             </div>
 
             <form
               onSubmit={handleSubmit}
-              className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6 lg:col-span-7"
+              className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6 lg:col-span-7 print:hidden"
             >
               <p className="mb-4 font-mono text-xs text-[var(--muted)]">
                 POST /api/v1/contact

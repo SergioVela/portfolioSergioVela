@@ -27,7 +27,7 @@ export function AboutSection({lang, profile, education, languages}: AboutSection
         <div className="grid gap-4 md:grid-cols-6">
           <SpotlightCard className="p-6 sm:p-7 md:col-span-6 lg:col-span-4 lg:row-span-2">
             {!logoFailed && (
-              <div className="mb-5 flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#070a12]">
+              <div className="mb-5 flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#070a12] print:bg-[#0f172a] print:[print-color-adjust:exact]">
                 <img
                   src="/assets/aistudio/Logotipo_futurista_SFVC_de_ingenier_a_de_software_0e4c9323.png"
                   alt="Logo SFVC Software Engineer — Sergio Francisco Velasco Cruz"
@@ -35,7 +35,7 @@ export function AboutSection({lang, profile, education, languages}: AboutSection
                   height={1024}
                   loading="lazy"
                   onError={() => setLogoFailed(true)}
-                  className="block max-h-52 w-full object-contain"
+                  className="block max-h-52 w-full object-contain print:max-h-36"
                 />
               </div>
             )}

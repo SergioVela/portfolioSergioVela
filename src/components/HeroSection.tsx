@@ -1,7 +1,8 @@
-import {ArrowDownToLine, Moon, Sun} from 'lucide-react';
+import {ArrowDownToLine, Check, Moon, Share2, Sun} from 'lucide-react';
 import {useState} from 'react';
 import type {HighlightMetric, Language, ProfileDTO, Theme} from '../types/portfolio';
 import {trackEvent} from '../utils/analytics';
+import {sharePortfolio} from '../utils/sharePortfolio';
 import {SpotlightCard} from './SpotlightCard';
 
 interface HeroSectionProps {
@@ -24,14 +25,23 @@ export function HeroSection({
   onToggleTheme,
 }: HeroSectionProps) {
   const [activeCodeTab, setActiveCodeTab] = useState<CodeTab>('spring');
+  const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied'>('idle');
+
+  async function handleShare() {
+    const result = await sharePortfolio(lang, profile.fullName);
+    if (result === 'shared' || result === 'copied') {
+      setShareState(result);
+      window.setTimeout(() => setShareState('idle'), 2200);
+    }
+  }
 
   return (
     <section id="inicio" className="relative overflow-hidden py-10 sm:py-14 lg:py-16">
-      <div className="hero-dot-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+      <div className="hero-dot-grid pointer-events-none absolute inset-0 -z-10 print:hidden" aria-hidden="true" />
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Utility bar: unboxed location metadata + ES/EN and theme toggles */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4 print:mb-4 print:pb-2">
           <p className="m-0 text-sm text-[var(--muted)]">
             <span>{profile.location}</span>
             <span className="mx-2" aria-hidden="true">
@@ -40,7 +50,7 @@ export function HeroSection({
             <span className="text-[var(--text)]">{profile.availability}</span>
           </p>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 print:hidden">
             <div
               role="group"
               aria-label={lang === 'es' ? 'Idioma' : 'Language'}
@@ -115,7 +125,7 @@ export function HeroSection({
               {profile.summary}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 print:hidden">
               <a
                 href="#experiencia"
                 className="inline-flex shrink-0 whitespace-nowrap rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-text)] no-underline transition-opacity duration-150 hover:opacity-90"
@@ -139,6 +149,35 @@ export function HeroSection({
                 <ArrowDownToLine className="h-4 w-4" aria-hidden="true" />
                 <span>{lang === 'es' ? 'CV en PDF' : 'CV PDF'}</span>
               </a>
+              <button
+                type="button"
+                onClick={handleShare}
+                aria-label={lang === 'es' ? 'Compartir portafolio' : 'Share portfolio'}
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-2.5 text-sm font-medium transition-colors duration-150 ${
+                  shareState !== 'idle'
+                    ? 'border-[var(--mint)] text-[var(--mint)]'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]'
+                }`}
+              >
+                {shareState !== 'idle' ? (
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
+                )}
+                <span>
+                  {shareState === 'shared'
+                    ? lang === 'es'
+                      ? 'Compartido'
+                      : 'Shared'
+                    : shareState === 'copied'
+                      ? lang === 'es'
+                        ? 'Enlace copiado'
+                        : 'Link copied'
+                      : lang === 'es'
+                        ? 'Compartir'
+                        : 'Share'}
+                </span>
+              </button>
             </div>
           </div>
 
@@ -146,7 +185,7 @@ export function HeroSection({
           <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-6">
             <SpotlightCard className="flex-1 p-0">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
-                <div role="tablist" aria-label="Code preview" className="flex items-center gap-1 rounded-lg bg-[var(--surface-2)] p-0.5">
+                <div role="tablist" aria-label="Code preview" className="flex items-center gap-1 rounded-lg bg-[var(--surface-2)] p-0.5 print:hidden">
                   <button
                     type="button"
                     role="tab"

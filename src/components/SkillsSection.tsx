@@ -33,7 +33,7 @@ export function SkillsSection({lang, skillCategories}: SkillsSectionProps) {
           <div
             role="group"
             aria-label={lang === 'es' ? 'Filtrar habilidades' : 'Filter skills'}
-            className="flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1"
+            className="flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 print:hidden"
           >
             <button
               type="button"
