@@ -102,11 +102,11 @@ export function HeroSection({
 
         {/* Hero Split */}
         <div className="grid items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col justify-center lg:col-span-6">
+          <div className="flex min-w-0 flex-col justify-center lg:col-span-6">
             <p className="mb-3 text-base font-medium tracking-tight text-[var(--mint)] sm:text-lg">
               {profile.headline}
             </p>
-            <h1 className="mb-5 text-[clamp(2.75rem,5.5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--text)]">
+            <h1 className="mb-5 text-[clamp(2.25rem,6vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--text)]">
               {profile.firstName} {profile.lastName}
             </h1>
             <p className="mb-3 font-mono text-sm text-[var(--accent)]">{profile.roleLine}</p>
@@ -140,7 +140,7 @@ export function HeroSection({
           </div>
 
           {/* Right column: Interactive code card + dual summary cards */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+          <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-6">
             <SpotlightCard className="flex-1 p-0">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
                 <div role="tablist" aria-label="Code preview" className="flex items-center gap-1 rounded-lg bg-[var(--surface-2)] p-0.5">

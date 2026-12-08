@@ -106,7 +106,7 @@ export function CertificationsSection({lang, certifications}: CertificationsSect
   return (
     <section id="certificaciones" className="py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <h2 className="mb-2 text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
               {lang === 'es' ? 'Licencias y certificaciones' : 'Licenses & certifications'}
@@ -158,8 +158,8 @@ export function CertificationsSection({lang, certifications}: CertificationsSect
 
         <div className="space-y-4">
           {visibleCertifications.map((cert) => (
-            <SpotlightCard key={cert.id} className="p-5 sm:p-6">
-              <div className="flex items-start gap-4">
+            <SpotlightCard key={cert.id} className="p-4 sm:p-6">
+              <div className="flex items-start gap-3 sm:gap-4">
                 <IssuerEmblem issuer={cert.issuer} issuerKey={cert.issuerKey} />
 
                 <div className="min-w-0 flex-1">

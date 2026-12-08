@@ -64,7 +64,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="contact-banner-surface rounded-2xl border p-6 sm:p-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="flex flex-col justify-between lg:col-span-5">
+            <div className="flex min-w-0 flex-col justify-between lg:col-span-5">
               <div>
                 <h2 className="mb-3 text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
                   {lang === 'es' ? 'Hablemos' : "Let's talk"}
@@ -96,7 +96,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[var(--muted)]">{lang === 'es' ? 'Teléfono' : 'Phone'}</span>
                     <a
                       href="tel:+522212584361"
@@ -106,33 +106,33 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                     </a>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[var(--muted)]">LinkedIn</span>
                     <a
                       href={profile.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs text-[var(--accent)] underline-offset-4"
+                      className="min-w-0 break-all font-mono text-xs text-[var(--accent)] underline-offset-4"
                     >
                       {profile.linkedinLabel}
                     </a>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[var(--muted)]">GitHub</span>
                     <a
                       href={profile.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs text-[var(--accent)] underline-offset-4"
+                      className="min-w-0 break-all font-mono text-xs text-[var(--accent)] underline-offset-4"
                     >
                       {profile.githubLabel}
                     </a>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[var(--muted)]">{lang === 'es' ? 'Ubicación' : 'Location'}</span>
-                    <span className="text-xs text-[var(--text)]">{profile.location}</span>
+                    <span className="text-right text-xs text-[var(--text)]">{profile.location}</span>
                   </div>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
 
             <form
               onSubmit={handleSubmit}
-              className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6 lg:col-span-7"
+              className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6 lg:col-span-7"
             >
               <p className="mb-4 font-mono text-xs text-[var(--muted)]">
                 POST /api/v1/contact

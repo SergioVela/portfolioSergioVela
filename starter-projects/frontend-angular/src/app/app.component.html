@@ -253,10 +253,10 @@
               <p class="muted" style="font-size:0.92rem;">{{ project.summary }}</p>
             </div>
             <div class="project-footer">
-              <p class="mono muted" style="margin:0;font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <p class="mono muted" style="margin:0;min-width:0;flex:1;font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                 {{ project.stack.join(' · ') }}
               </p>
-              <button type="button" class="btn detail-btn" (click)="selectedProject.set(project)">
+              <button type="button" class="btn detail-btn" style="flex-shrink:0;" (click)="selectedProject.set(project)">
                 {{ lang() === 'es' ? 'Ver detalle' : 'View details' }}
               </button>
             </div>

@@ -247,8 +247,8 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
               </div>
 
               <div className="mt-5 grid gap-4 lg:grid-cols-12">
-                <div className="lg:col-span-5">
-                  <div className="mb-3 flex gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-1">
+                <div className="min-w-0 lg:col-span-5">
+                  <div className="mb-3 flex flex-wrap gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -312,9 +312,9 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] lg:col-span-7">
-                  <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
-                    <span className="truncate font-mono text-xs text-[var(--muted)]">
+                <div className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--bg)] lg:col-span-7">
+                  <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-2.5">
+                    <span className="min-w-0 flex-1 truncate font-mono text-xs text-[var(--muted)]">
                       {selectedFile
                         ? `${selectedFile.project}/${selectedFile.path}`
                         : 'Selecciona un archivo'}
@@ -352,7 +352,7 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
 
         {activeTab === 'endpoints' && (
           <div className="grid gap-4 lg:grid-cols-12">
-            <SpotlightCard className="lg:col-span-5">
+            <SpotlightCard className="min-w-0 lg:col-span-5">
               <h3 className="mb-3 text-lg font-semibold text-[var(--text)]">
                 {lang === 'es' ? 'Contrato REST activo' : 'Active REST contract'}
               </h3>
@@ -405,8 +405,8 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
               </div>
             </SpotlightCard>
 
-            <SpotlightCard className="p-0 lg:col-span-7">
-              <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
+            <SpotlightCard className="min-w-0 p-0 lg:col-span-7">
+              <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3">
                 <span className="font-mono text-xs text-[var(--muted)]">
                   {lang === 'es' ? 'Respuesta JSON en vivo' : 'Live JSON response'}
                 </span>
@@ -454,14 +454,14 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
 
         {activeTab === 'angular' && (
           <SpotlightCard className="p-0">
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
-              <span className="font-mono text-xs text-[var(--muted)]">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
+              <span className="min-w-0 flex-1 truncate font-mono text-xs text-[var(--muted)]">
                 starter-projects/frontend-angular/src/app/services/portfolio.service.ts
               </span>
               <button
                 type="button"
                 onClick={() => copySnippet('angular', ANGULAR_SERVICE_SNIPPET)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--accent)]"
               >
                 {copiedKey === 'angular' ? (
                   <>
@@ -484,14 +484,14 @@ export function SpringIntegrationSection({lang}: SpringIntegrationSectionProps) 
 
         {activeTab === 'spring' && (
           <SpotlightCard className="p-0">
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
-              <span className="font-mono text-xs text-[var(--muted)]">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
+              <span className="min-w-0 flex-1 truncate font-mono text-xs text-[var(--muted)]">
                 starter-projects/backend-spring/src/main/java/com/sergiovelasco/portfolio/controller/PortfolioController.java
               </span>
               <button
                 type="button"
                 onClick={() => copySnippet('spring', SPRING_CONTROLLER_SNIPPET)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)]"
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--accent)]"
               >
                 {copiedKey === 'spring' ? (
                   <>

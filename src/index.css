@@ -118,7 +118,7 @@
   z-index: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 200ms ease;
+  transition: opacity 280ms ease;
   background: radial-gradient(
     360px circle at var(--mx, 50%) var(--my, 0%),
     var(--spot),
@@ -126,11 +126,29 @@
   );
 }
 
-.spotlight-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+@media (hover: hover) {
+  .spotlight-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
 }
 
-.spotlight-card:hover::before {
+.spotlight-card.spotlight-scroll {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+}
+
+.spotlight-card.spotlight-scroll::before {
+  opacity: 0.85;
+}
+
+.spotlight-card.spotlight-touch {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+}
+
+.spotlight-card.spotlight-touch::before {
   opacity: 1;
 }
 

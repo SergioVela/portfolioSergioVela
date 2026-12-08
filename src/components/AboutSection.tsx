@@ -25,7 +25,7 @@ export function AboutSection({lang, profile, education, languages}: AboutSection
         </h2>
 
         <div className="grid gap-4 md:grid-cols-6">
-          <SpotlightCard className="p-7 md:col-span-4 md:row-span-2">
+          <SpotlightCard className="p-6 sm:p-7 md:col-span-6 lg:col-span-4 lg:row-span-2">
             {!logoFailed && (
               <div className="mb-5 flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#070a12]">
                 <img
@@ -42,11 +42,11 @@ export function AboutSection({lang, profile, education, languages}: AboutSection
             <h3 className="mb-4 text-xl font-semibold text-[var(--text)]">
               {lang === 'es' ? 'Perfil profesional' : 'Professional profile'}
             </h3>
-            <p className="mb-4 text-lg leading-relaxed text-[var(--text)]">{profile.aboutLead}</p>
-            <p className="m-0 text-base leading-relaxed text-[var(--muted)]">{profile.aboutBody}</p>
+            <p className="mb-4 text-base leading-relaxed text-[var(--text)] sm:text-lg">{profile.aboutLead}</p>
+            <p className="m-0 text-sm leading-relaxed text-[var(--muted)] sm:text-base">{profile.aboutBody}</p>
           </SpotlightCard>
 
-          <SpotlightCard className="p-6 md:col-span-2">
+          <SpotlightCard className="p-5 sm:p-6 md:col-span-3 lg:col-span-2">
             <p className="mb-2 font-mono text-xs font-medium text-[var(--accent)]">
               {lang === 'es' ? 'Educación' : 'Education'}
             </p>
@@ -60,7 +60,7 @@ export function AboutSection({lang, profile, education, languages}: AboutSection
             </p>
           </SpotlightCard>
 
-          <SpotlightCard className="p-6 md:col-span-2">
+          <SpotlightCard className="p-5 sm:p-6 md:col-span-3 lg:col-span-2">
             <p className="mb-2 font-mono text-xs font-medium text-[var(--mint)]">
               {lang === 'es' ? 'Idiomas y contacto' : 'Languages & location'}
             </p>

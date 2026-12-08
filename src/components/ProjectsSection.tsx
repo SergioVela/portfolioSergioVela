@@ -38,7 +38,7 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
   return (
     <section id="proyectos" className="py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <h2 className="m-0 text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
               {lang === 'es' ? 'Proyectos y arquitectura' : 'Projects & architecture'}
@@ -90,8 +90,8 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
                 <p className="mb-5 text-sm leading-relaxed text-[var(--muted)]">{project.summary}</p>
               </div>
 
-              <div className="flex items-center justify-between gap-4 border-t border-[var(--border)] pt-4">
-                <p className="m-0 truncate font-mono text-xs text-[var(--muted)]">
+              <div className="flex min-w-0 items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+                <p className="m-0 min-w-0 flex-1 truncate font-mono text-xs text-[var(--muted)]">
                   {project.stack.join(' · ')}
                 </p>
                 <button
@@ -117,7 +117,7 @@ export function ProjectsSection({lang, projects}: ProjectsSectionProps) {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-6 shadow-2xl sm:p-8"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-5 shadow-2xl sm:p-8"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-4 flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">

@@ -28,7 +28,7 @@ export function Navbar({lang, activeSection}: NavbarProps) {
           Sergio Velasco
         </a>
 
-        <nav aria-label={lang === 'es' ? 'Secciones principales' : 'Main sections'} className="hidden items-center gap-6 md:flex">
+        <nav aria-label={lang === 'es' ? 'Secciones principales' : 'Main sections'} className="hidden items-center gap-6 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -59,7 +59,7 @@ export function Navbar({lang, activeSection}: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={lang === 'es' ? 'Abrir menú' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -67,7 +67,7 @@ export function Navbar({lang, activeSection}: NavbarProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 md:hidden">
+        <div className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-3 lg:hidden">
           <nav className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
               <a

@@ -14,15 +14,15 @@ export function ExperienceSection({lang, experiences}: ExperienceSectionProps) {
           {lang === 'es' ? 'Experiencia profesional' : 'Professional experience'}
         </h2>
 
-        <div className="relative space-y-5 pl-7 before:absolute before:top-6 before:bottom-6 before:left-[0.42rem] before:w-[2px] before:rounded-full before:bg-[linear-gradient(to_bottom,var(--accent),color-mix(in_srgb,var(--accent)_14%,transparent))]">
+        <div className="relative space-y-5 pl-5 sm:pl-7 before:absolute before:top-6 before:bottom-6 before:left-[0.3rem] sm:before:left-[0.42rem] before:w-[2px] before:rounded-full before:bg-[linear-gradient(to_bottom,var(--accent),color-mix(in_srgb,var(--accent)_14%,transparent))]">
           {experiences.map((exp) => (
-            <div key={exp.id} className="relative">
+            <div key={exp.id} className="relative min-w-0">
               <span
                 aria-hidden="true"
-                className="absolute top-7 -left-[1.68rem] h-3 w-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"
+                className="absolute top-6 -left-[1.28rem] sm:top-7 sm:-left-[1.68rem] h-3 w-3 rounded-full border-2 border-[var(--accent)] bg-[var(--bg)]"
               />
 
-              <SpotlightCard className="p-6 sm:p-7">
+              <SpotlightCard className="p-5 sm:p-7">
                 <div className="mb-4 flex flex-col justify-between gap-2 border-b border-[var(--border)] pb-4 sm:flex-row sm:items-baseline">
                   <div>
                     <h3 className="m-0 text-xl font-semibold text-[var(--text)]">{exp.role}</h3>

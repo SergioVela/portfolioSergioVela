@@ -18,7 +18,7 @@ export function SkillsSection({lang, skillCategories}: SkillsSectionProps) {
   return (
     <section id="habilidades" className="py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <h2 className="m-0 text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
               {lang === 'es' ? 'Habilidades técnicas' : 'Technical skills'}
