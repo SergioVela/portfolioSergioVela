@@ -16,6 +16,7 @@ export const PORTFOLIO_FALLBACK: Record<Language, PortfolioDTO> = {
       email: 'velacruz.852@gmail.com',
       linkedinUrl: 'https://linkedin.com/in/sergio-vela',
       linkedinLabel: 'linkedin.com/in/sergio-vela',
+      cvPdfUrl: 'CV_Sergio_Velasco_Desarrollador_FullStack.pdf',
       summary:
         'Desarrollador Full-Stack e Ingeniero en Sistemas Computacionales con más de 5 años en el sector financiero (SOFIPO, microfinanzas y core bancario). Especialista en Java/Spring Boot, SQL y AWS, con experiencia en migración cloud, CI/CD con Docker, multimoneda y reportes regulatorios para México y Centroamérica.',
       aboutLead:
@@ -234,6 +235,7 @@ export const PORTFOLIO_FALLBACK: Record<Language, PortfolioDTO> = {
       email: 'velacruz.852@gmail.com',
       linkedinUrl: 'https://linkedin.com/in/sergio-vela',
       linkedinLabel: 'linkedin.com/in/sergio-vela',
+      cvPdfUrl: 'CV_Sergio_Velasco_Desarrollador_FullStack.pdf',
       summary:
         'Full-Stack Developer and Computer Systems Engineer with 5+ years in the financial sector (SOFIPO, microfinance, and core banking). Specialist in Java/Spring Boot, SQL, and AWS, experienced in cloud migration, Docker CI/CD, multi-currency logic, and regulatory reporting for Mexico and Central America.',
       aboutLead:

@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SpotlightDirective } from './directives/spotlight.directive';
-import { ContactRequestDTO, Language } from './models/portfolio.model';
+import { ContactRequestDTO, Language, ProjectDTO } from './models/portfolio.model';
+import { AnalyticsService } from './services/analytics.service';
 import { PortfolioService } from './services/portfolio.service';
 
 @Component({
@@ -13,13 +14,16 @@ import { PortfolioService } from './services/portfolio.service';
 })
 export class AppComponent implements OnInit {
   private readonly portfolioService = inject(PortfolioService);
+  private readonly analyticsService = inject(AnalyticsService);
 
   readonly lang = signal<Language>('es');
   readonly isDark = signal<boolean>(true);
   readonly portfolio = this.portfolioService.portfolio;
+  readonly totalVisits = this.analyticsService.totalVisits;
   readonly projectFilter = signal<string>('all');
   readonly skillFilter = signal<string>('all');
   readonly activeCodeTab = signal<'spring' | 'sql'>('spring');
+  readonly selectedProject = signal<ProjectDTO | null>(null);
 
   readonly filteredProjects = computed(() => {
     const data = this.portfolio();
@@ -57,6 +61,14 @@ export class AppComponent implements OnInit {
       // Ignore storage errors
     }
     this.loadLanguage('es');
+    this.analyticsService.initGoatCounter();
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.selectedProject()) {
+      this.selectedProject.set(null);
+    }
   }
 
   loadLanguage(nextLang: Language): void {
@@ -77,11 +89,25 @@ export class AppComponent implements OnInit {
   }
 
   submitContact(): void {
-    if (!this.portfolioService.hasBackendUrl()) {
+    const trimmedName = this.contactForm.name.trim();
+    const trimmedEmail = this.contactForm.email.trim();
+    const trimmedSubject = this.contactForm.subject.trim();
+    const trimmedMessage = this.contactForm.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedSubject || trimmedMessage.length < 8) {
+      this.contactError.set(
+        this.lang() === 'es'
+          ? 'Completa todos los campos (el mensaje debe tener al menos 8 caracteres).'
+          : 'Please complete all fields (message must be at least 8 characters).'
+      );
+      return;
+    }
+
+    if (!this.portfolioService.canSendDirectly()) {
       const data = this.portfolio();
-      const subject = encodeURIComponent(this.contactForm.subject || 'Contacto desde portafolio');
+      const subject = encodeURIComponent(trimmedSubject);
       const body = encodeURIComponent(
-        `Nombre: ${this.contactForm.name}\nCorreo: ${this.contactForm.email}\n\n${this.contactForm.message}`
+        `Nombre: ${trimmedName}\nCorreo: ${trimmedEmail}\n\n${trimmedMessage}`
       );
       window.location.href = `mailto:${data.profile.email}?subject=${subject}&body=${body}`;
       this.contactReceipt.set(
@@ -96,20 +122,31 @@ export class AppComponent implements OnInit {
     this.contactReceipt.set(null);
     this.contactError.set(null);
 
-    this.portfolioService.sendContact(this.contactForm).subscribe({
-      next: (res) => {
-        this.contactReceipt.set(`${res.status} · ${res.message}`);
-        this.contactForm = { name: '', email: '', subject: '', message: '' };
-        this.submitting.set(false);
-      },
-      error: () => {
-        this.contactError.set(
-          this.lang() === 'es'
-            ? 'No fue posible conectar con el servidor Spring Boot.'
-            : 'Unable to reach the Spring Boot server.'
-        );
-        this.submitting.set(false);
-      },
-    });
+    this.portfolioService
+      .sendContact({
+        name: trimmedName,
+        email: trimmedEmail,
+        subject: trimmedSubject,
+        message: trimmedMessage,
+      })
+      .subscribe({
+        next: () => {
+          this.contactReceipt.set(
+            this.lang() === 'es'
+              ? '¡Mensaje enviado correctamente! Te responderé pronto.'
+              : 'Message sent successfully! I will get back to you soon.'
+          );
+          this.contactForm = { name: '', email: '', subject: '', message: '' };
+          this.submitting.set(false);
+        },
+        error: () => {
+          this.contactError.set(
+            this.lang() === 'es'
+              ? 'No fue posible enviar el mensaje. Intenta de nuevo o escríbeme directo a velacruz.852@gmail.com.'
+              : 'Unable to send message. Please try again or email velacruz.852@gmail.com directly.'
+          );
+          this.submitting.set(false);
+        },
+      });
   }
 }

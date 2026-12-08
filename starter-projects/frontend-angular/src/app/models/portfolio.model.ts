@@ -12,6 +12,7 @@ export interface ProfileDTO {
   email: string;
   linkedinUrl: string;
   linkedinLabel: string;
+  cvPdfUrl?: string;
   summary: string;
   aboutLead: string;
   aboutBody: string;
