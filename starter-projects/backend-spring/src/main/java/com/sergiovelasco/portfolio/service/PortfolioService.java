@@ -53,6 +53,8 @@ public class PortfolioService {
                         "velacruz.852@gmail.com",
                         "https://linkedin.com/in/sergio-vela",
                         "linkedin.com/in/sergio-vela",
+                        "https://github.com/SergioVela",
+                        "github.com/SergioVela",
                         "Desarrollador Full-Stack e Ingeniero en Sistemas Computacionales con más de 5 años en el sector financiero (SOFIPO, microfinanzas y core bancario). Especialista en Java/Spring Boot, SQL y AWS, con experiencia en migración cloud, CI/CD con Docker, multimoneda y reportes regulatorios para México y Centroamérica.",
                         "Egresado de Ingeniería en Sistemas Computacionales en el Tecnológico Nacional de México (TecNM, Campus Oaxaca, 2019), con más de cinco años construyendo y manteniendo sistemas críticos en el sector financiero.",
                         "He liderado técnicamente equipos de desarrollo en SOFIPA CORPORATION, participado en la migración completa de servicios on-premise hacia AWS y desarrollado mejoras sobre SAFI core bancario para instituciones de México y Honduras."
@@ -173,6 +175,16 @@ public class PortfolioService {
                         new SkillCategoryDTO("cloud", "Cloud y DevOps", List.of("AWS (S3, ECR, CodeBuild, CodeCommit, RDS)", "Docker", "CI/CD", "Git", "GitFlow", "GitHub", "GitLab", "Postman")),
                         new SkillCategoryDTO("methodologies", "Metodologías", List.of("ITIL", "Scrum", "Seguimiento de SLA", "Control de cambios"))
                 ),
+                List.of(
+                        new CertificationDTO("mongodb-ai-resilient", "AI and Innovation: How MongoDB Enables a Resilient AI Strategy", "MongoDB", "mongodb", "Jun 2026", null, "https://www.credly.com/badges/760114dc-882d-4ab0-8703-029acaa1855f/linked_in_profile", "Valida conocimientos sobre arquitecturas de datos escalables y resilientes para IA utilizando sistemas de bases de datos modernos.", List.of("Inteligencia Artificial (IA)", "Gestión de datos", "MongoDB")),
+                        new CertificationDTO("google-genai-beyond-chatbot", "Gen AI: Beyond the Chatbot", "Google", "google", "Dic 2025", "21254455", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/21254455", "Aplicación de IA generativa más allá de interfaces conversacionales en flujos, automatización e ingeniería de software.", List.of("Generative AI", "Google Cloud", "Arquitectura IA")),
+                        new CertificationDTO("google-serverless-firebase", "Develop Serverless Apps with Firebase", "Google", "google", "Nov 2025", "529e2335-1c8a-4768-a07b-4982ae2099ea", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/19990162", "Insignia técnica de Google Cloud enfocada en aplicaciones serverless y persistencia en tiempo real con Firebase.", List.of("Serverless", "Firebase", "Google Cloud")),
+                        new CertificationDTO("google-serverless-cloud-run", "Develop Serverless Applications on Cloud Run", "Google", "google", "Oct 2025", "020662f0-4d0d-4882-8724-ac11de856ff9", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/19460285", "Construcción de contenedores, despliegues públicos y privados, seguridad con IAM Service Accounts y arquitectura de microservicios.", List.of("Docker", "Cloud Build", "Cloud Run", "Microservicios")),
+                        new CertificationDTO("santander-time-management", "Aprenda a gestionar su tiempo", "Santander Open Academy", "santander", "Oct 2025", null, null, "Organización, priorización efectiva y gestión del tiempo enfocada en productividad en proyectos de software.", List.of("Gestión del tiempo", "Productividad", "Organización")),
+                        new CertificationDTO("alura-inmersion-ia-gemini", "Inmersion IA + Google Gemini", "Alura", "alura", "Sep 2025", "1e0d2e68-dd47-40a6-a33c-ebfd03fa7379", "https://credsverse.com/credentials/1e0d2e68-dd47-40a6-a33c-ebfd03fa7379?preview=1", "Certificación Inmersión IA | Alura + Google Gemini.", List.of("Google Gemini", "Inteligencia Artificial (IA)", "Prompt Engineering")),
+                        new CertificationDTO("google-gemini-devops", "Gemini for DevOps Engineers", "Google", "google", "Sep 2025", "18026760", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/18026760", "Insignia enfocada en la integración de IA generativa con flujos DevOps, gestión cloud y Google Kubernetes Engine (GKE).", List.of("Google Kubernetes Engine (GKE)", "Cloud Management", "Gemini", "DevOps")),
+                        new CertificationDTO("mongodb-rag-apps", "Building RAG Apps Using MongoDB", "MongoDB", "mongodb", "May 2025", null, "https://www.credly.com/badges/51e4cc1a-a5e2-4b53-b757-a5ed16602e14/linked_in_profile", "Desarrollo de aplicaciones de generación aumentada por recuperación (RAG) utilizando búsqueda vectorial y MongoDB.", List.of("RAG", "MongoDB", "Vector Search"))
+                ),
                 new EducationDTO(
                         "Ingeniería en Sistemas Computacionales",
                         "Especialidad en Tecnologías Emergentes",
@@ -203,6 +215,8 @@ public class PortfolioService {
                         "velacruz.852@gmail.com",
                         "https://linkedin.com/in/sergio-vela",
                         "linkedin.com/in/sergio-vela",
+                        "https://github.com/SergioVela",
+                        "github.com/SergioVela",
                         "Full-Stack Developer and Computer Systems Engineer with 5+ years in the financial sector (SOFIPO, microfinance, and core banking). Specialist in Java/Spring Boot, SQL, and AWS.",
                         "Computer Systems Engineering graduate from Tecnológico Nacional de México (TecNM, Oaxaca Campus, 2019) with 5+ years building mission-critical financial systems.",
                         "Served as technical lead developer at SOFIPA CORPORATION, helped migrate all on-premise services to AWS, and delivered multi-currency enhancements on SAFI core banking."
@@ -309,6 +323,16 @@ public class PortfolioService {
                         new SkillCategoryDTO("databases", "Databases", List.of("MySQL", "MongoDB", "SQL (Stored Procedures)", "SQL Functions", "Reporting")),
                         new SkillCategoryDTO("cloud", "Cloud & DevOps", List.of("AWS (S3, ECR, CodeBuild, CodeCommit, RDS)", "Docker", "CI/CD", "Git", "GitFlow", "GitHub", "GitLab", "Postman")),
                         new SkillCategoryDTO("methodologies", "Methodologies", List.of("ITIL", "Scrum", "SLA Tracking", "Change Control"))
+                ),
+                List.of(
+                        new CertificationDTO("mongodb-ai-resilient", "AI and Innovation: How MongoDB Enables a Resilient AI Strategy", "MongoDB", "mongodb", "Jun 2026", null, "https://www.credly.com/badges/760114dc-882d-4ab0-8703-029acaa1855f/linked_in_profile", "Validates knowledge of scalable and resilient AI data architectures using modern database systems.", List.of("Artificial Intelligence (AI)", "Data Management", "MongoDB")),
+                        new CertificationDTO("google-genai-beyond-chatbot", "Gen AI: Beyond the Chatbot", "Google", "google", "Dec 2025", "21254455", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/21254455", "Applying generative AI models beyond conversational interfaces for workflows, automation, and software engineering.", List.of("Generative AI", "Google Cloud", "AI Architecture")),
+                        new CertificationDTO("google-serverless-firebase", "Develop Serverless Apps with Firebase", "Google", "google", "Nov 2025", "529e2335-1c8a-4768-a07b-4982ae2099ea", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/19990162", "Google Cloud skill badge focused on building serverless applications and real-time persistence with Firebase.", List.of("Serverless", "Firebase", "Google Cloud")),
+                        new CertificationDTO("google-serverless-cloud-run", "Develop Serverless Applications on Cloud Run", "Google", "google", "Oct 2025", "020662f0-4d0d-4882-8724-ac11de856ff9", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/19460285", "Container building, public/private deployments, IAM Service Accounts security, and microservices architecture.", List.of("Docker", "Cloud Build", "Cloud Run", "Microservices")),
+                        new CertificationDTO("santander-time-management", "Aprenda a gestionar su tiempo", "Santander Open Academy", "santander", "Oct 2025", null, null, "Organization, effective prioritization, and time management focused on software engineering productivity.", List.of("Time Management", "Productivity", "Organization")),
+                        new CertificationDTO("alura-inmersion-ia-gemini", "Inmersion IA + Google Gemini", "Alura", "alura", "Sep 2025", "1e0d2e68-dd47-40a6-a33c-ebfd03fa7379", "https://credsverse.com/credentials/1e0d2e68-dd47-40a6-a33c-ebfd03fa7379?preview=1", "AI Immersion Certification | Alura & Google Gemini.", List.of("Google Gemini", "Artificial Intelligence (AI)", "Prompt Engineering")),
+                        new CertificationDTO("google-gemini-devops", "Gemini for DevOps Engineers", "Google", "google", "Sep 2025", "18026760", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/18026760", "Google Cloud badge validating skills in integrating generative AI with DevOps workflows, cloud management, and Google Kubernetes Engine (GKE).", List.of("Google Kubernetes Engine (GKE)", "Cloud Management", "Gemini", "DevOps")),
+                        new CertificationDTO("mongodb-rag-apps", "Building RAG Apps Using MongoDB", "MongoDB", "mongodb", "May 2025", null, "https://www.credly.com/badges/51e4cc1a-a5e2-4b53-b757-a5ed16602e14/linked_in_profile", "Building Retrieval-Augmented Generation (RAG) applications powered by vector search and MongoDB.", List.of("RAG", "MongoDB", "Vector Search"))
                 ),
                 new EducationDTO(
                         "B.S. in Computer Systems Engineering",

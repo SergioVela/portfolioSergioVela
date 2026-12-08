@@ -22,7 +22,7 @@ export class AnalyticsService {
 
     const endpoint = `https://${encodeURIComponent(code)}.goatcounter.com/count`;
 
-    if (!document.querySelector('script[data-goatcounter]')) {
+    if (environment.production && !document.querySelector('script[data-goatcounter]')) {
       const script = document.createElement('script');
       script.async = true;
       script.src = 'https://gc.zgo.at/count.js';
@@ -30,18 +30,22 @@ export class AnalyticsService {
       document.head.appendChild(script);
     }
 
+    this.fetchTotal(code);
+  }
+
+  private fetchTotal(code: string): void {
     this.http
       .get<GoatCounterTotalResponse>(
         `https://${encodeURIComponent(code)}.goatcounter.com/counter/TOTAL.json`
       )
       .subscribe({
         next: (res) => {
-          if (res?.count) {
-            this.totalVisits.set(res.count);
+          if (res?.count !== undefined && res?.count !== null) {
+            this.totalVisits.set(String(res.count));
           }
         },
         error: () => {
-          // Public counter is optional in GoatCounter settings; ignore silently if disabled.
+          // Public counter may be disabled or blocked by an adblocker; fail silently.
         },
       });
   }

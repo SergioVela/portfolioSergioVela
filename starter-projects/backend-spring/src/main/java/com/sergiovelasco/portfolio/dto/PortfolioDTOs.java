@@ -22,6 +22,8 @@ public final class PortfolioDTOs {
             String email,
             String linkedinUrl,
             String linkedinLabel,
+            String githubUrl,
+            String githubLabel,
             String summary,
             String aboutLead,
             String aboutBody
@@ -65,6 +67,18 @@ public final class PortfolioDTOs {
 
     public record LanguageProficiencyDTO(String name, String level) {}
 
+    public record CertificationDTO(
+            String id,
+            String title,
+            String issuer,
+            String issuerKey,
+            String issuedDate,
+            String credentialId,
+            String credentialUrl,
+            String summary,
+            List<String> skills
+    ) {}
+
     public record PortfolioDTO(
             String lang,
             String apiContractVersion,
@@ -73,6 +87,7 @@ public final class PortfolioDTOs {
             List<ExperienceDTO> experiences,
             List<ProjectDTO> projects,
             List<SkillCategoryDTO> skillCategories,
+            List<CertificationDTO> certifications,
             EducationDTO education,
             List<LanguageProficiencyDTO> languages
     ) {}

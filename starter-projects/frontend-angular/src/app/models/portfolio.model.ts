@@ -12,6 +12,8 @@ export interface ProfileDTO {
   email: string;
   linkedinUrl: string;
   linkedinLabel: string;
+  githubUrl: string;
+  githubLabel: string;
   cvPdfUrl?: string;
   summary: string;
   aboutLead: string;
@@ -67,6 +69,18 @@ export interface LanguageProficiencyDTO {
   level: string;
 }
 
+export interface CertificationDTO {
+  id: string;
+  title: string;
+  issuer: string;
+  issuerKey: 'google' | 'mongodb' | 'santander' | 'alura' | 'aws' | 'other';
+  issuedDate: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  summary?: string;
+  skills: string[];
+}
+
 export interface PortfolioDTO {
   lang: Language;
   apiContractVersion: string;
@@ -75,6 +89,7 @@ export interface PortfolioDTO {
   experiences: ExperienceDTO[];
   projects: ProjectDTO[];
   skillCategories: SkillCategoryDTO[];
+  certifications: CertificationDTO[];
   education: EducationDTO;
   languages: LanguageProficiencyDTO[];
 }

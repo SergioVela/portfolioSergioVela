@@ -119,6 +119,18 @@ export function ContactSection({lang, profile}: ContactSectionProps) {
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
+                    <span className="text-[var(--muted)]">GitHub</span>
+                    <a
+                      href={profile.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs text-[var(--accent)] underline-offset-4"
+                    >
+                      {profile.githubLabel}
+                    </a>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-[var(--muted)]">{lang === 'es' ? 'Ubicación' : 'Location'}</span>
                     <span className="text-xs text-[var(--text)]">{profile.location}</span>
                   </div>

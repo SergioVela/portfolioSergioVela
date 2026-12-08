@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {AboutSection} from './components/AboutSection';
+import {CertificationsSection} from './components/CertificationsSection';
 import {ContactSection} from './components/ContactSection';
 import {ExperienceSection} from './components/ExperienceSection';
 import {HeroSection} from './components/HeroSection';
@@ -67,6 +68,7 @@ export default function App() {
       'experiencia',
       'proyectos',
       'habilidades',
+      'certificaciones',
       'spring-api',
       'contacto',
     ];
@@ -131,6 +133,8 @@ export default function App() {
 
         <SkillsSection lang={lang} skillCategories={portfolio.skillCategories} />
 
+        <CertificationsSection lang={lang} certifications={portfolio.certifications} />
+
         <SpringIntegrationSection lang={lang} />
 
         <ContactSection lang={lang} profile={portfolio.profile} />
@@ -139,7 +143,27 @@ export default function App() {
       <footer className="pb-10 pt-2">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 text-xs text-[var(--muted)]">
-            <p className="m-0">© 2026 {portfolio.profile.fullName}</p>
+            <p className="m-0">
+              © 2026 {portfolio.profile.fullName}
+              <span> · </span>
+              <a
+                href={portfolio.profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] hover:underline"
+              >
+                GitHub
+              </a>
+              <span> · </span>
+              <a
+                href={portfolio.profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent)] hover:underline"
+              >
+                LinkedIn
+              </a>
+            </p>
             <p className="m-0">
               {lang === 'es'
                 ? 'Oaxaca de Juárez, México · Contrato REST Angular + Spring Boot'

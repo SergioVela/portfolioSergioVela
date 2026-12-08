@@ -1,3 +1,4 @@
+import {useState} from 'react';
 import type {
   EducationDTO,
   Language,
@@ -14,6 +15,8 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({lang, profile, education, languages}: AboutSectionProps) {
+  const [logoFailed, setLogoFailed] = useState(false);
+
   return (
     <section id="sobre-mi" className="py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -23,6 +26,19 @@ export function AboutSection({lang, profile, education, languages}: AboutSection
 
         <div className="grid gap-4 md:grid-cols-6">
           <SpotlightCard className="p-7 md:col-span-4 md:row-span-2">
+            {!logoFailed && (
+              <div className="mb-5 flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#070a12]">
+                <img
+                  src="/assets/aistudio/Logotipo_futurista_SFVC_de_ingenier_a_de_software_0e4c9323.png"
+                  alt="Logo SFVC Software Engineer — Sergio Francisco Velasco Cruz"
+                  width={1536}
+                  height={1024}
+                  loading="lazy"
+                  onError={() => setLogoFailed(true)}
+                  className="block max-h-52 w-full object-contain"
+                />
+              </div>
+            )}
             <h3 className="mb-4 text-xl font-semibold text-[var(--text)]">
               {lang === 'es' ? 'Perfil profesional' : 'Professional profile'}
             </h3>

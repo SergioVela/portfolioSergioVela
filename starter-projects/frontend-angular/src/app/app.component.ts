@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SpotlightDirective } from './directives/spotlight.directive';
-import { ContactRequestDTO, Language, ProjectDTO } from './models/portfolio.model';
+import { CertificationDTO, ContactRequestDTO, Language, ProjectDTO } from './models/portfolio.model';
 import { AnalyticsService } from './services/analytics.service';
 import { PortfolioService } from './services/portfolio.service';
 
@@ -22,8 +22,12 @@ export class AppComponent implements OnInit {
   readonly totalVisits = this.analyticsService.totalVisits;
   readonly projectFilter = signal<string>('all');
   readonly skillFilter = signal<string>('all');
+  readonly certificationFilter = signal<string>('all');
   readonly activeCodeTab = signal<'spring' | 'sql'>('spring');
   readonly selectedProject = signal<ProjectDTO | null>(null);
+  readonly mobileMenuOpen = signal<boolean>(false);
+  readonly copiedEmail = signal<boolean>(false);
+  private copyTimer?: ReturnType<typeof setTimeout>;
 
   readonly filteredProjects = computed(() => {
     const data = this.portfolio();
@@ -37,6 +41,18 @@ export class AppComponent implements OnInit {
     const filter = this.skillFilter();
     if (filter === 'all') return data.skillCategories;
     return data.skillCategories.filter((cat) => cat.id === filter);
+  });
+
+  readonly certificationIssuers = computed(() => {
+    const certs: CertificationDTO[] = this.portfolio()?.certifications ?? [];
+    return Array.from(new Set(certs.map((cert) => cert.issuer)));
+  });
+
+  readonly filteredCertifications = computed(() => {
+    const certs: CertificationDTO[] = this.portfolio()?.certifications ?? [];
+    const filter = this.certificationFilter();
+    if (filter === 'all') return certs;
+    return certs.filter((cert) => cert.issuer === filter);
   });
 
   contactForm: ContactRequestDTO = {
@@ -85,6 +101,28 @@ export class AppComponent implements OnInit {
       localStorage.setItem('portafolio-tema', next ? 'dark' : 'light');
     } catch {
       // Ignore storage errors
+    }
+  }
+
+  async copyEmail(email: string): Promise<void> {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(email);
+      } else {
+        const helper = document.createElement('textarea');
+        helper.value = email;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand('copy');
+        document.body.removeChild(helper);
+      }
+      this.copiedEmail.set(true);
+      if (this.copyTimer) clearTimeout(this.copyTimer);
+      this.copyTimer = setTimeout(() => this.copiedEmail.set(false), 2000);
+    } catch {
+      // Ignore clipboard permission errors
     }
   }
 

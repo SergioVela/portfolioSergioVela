@@ -8,9 +8,30 @@
       <a href="#experiencia">{{ lang() === 'es' ? 'Experiencia' : 'Experience' }}</a>
       <a href="#proyectos">{{ lang() === 'es' ? 'Proyectos' : 'Projects' }}</a>
       <a href="#habilidades">{{ lang() === 'es' ? 'Habilidades' : 'Skills' }}</a>
+      <a href="#certificaciones">{{ lang() === 'es' ? 'Certificaciones' : 'Certifications' }}</a>
     </nav>
-    <a class="btn primary" href="#contacto">{{ lang() === 'es' ? 'Contacto' : 'Contact' }}</a>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <a class="btn primary" href="#contacto">{{ lang() === 'es' ? 'Contacto' : 'Contact' }}</a>
+      <button
+        type="button"
+        class="btn mobile-menu-btn"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        [attr.aria-label]="lang() === 'es' ? 'Menú' : 'Menu'"
+        (click)="mobileMenuOpen.set(!mobileMenuOpen())"
+      >
+        {{ mobileMenuOpen() ? '✕' : '☰' }}
+      </button>
+    </div>
   </div>
+  @if (mobileMenuOpen()) {
+    <nav class="mobile-drawer" aria-label="Navegación móvil">
+      <a href="#sobre-mi" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Sobre mí' : 'About' }}</a>
+      <a href="#experiencia" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Experiencia' : 'Experience' }}</a>
+      <a href="#proyectos" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Proyectos' : 'Projects' }}</a>
+      <a href="#habilidades" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Habilidades' : 'Skills' }}</a>
+      <a href="#certificaciones" (click)="mobileMenuOpen.set(false)">{{ lang() === 'es' ? 'Certificaciones' : 'Certifications' }}</a>
+    </nav>
+  }
 </header>
 
 @if (portfolio(); as data) {
@@ -132,6 +153,15 @@
       <h2 class="section-title">{{ lang() === 'es' ? 'Sobre mí' : 'About' }}</h2>
       <div class="about-grid">
         <div class="card about-main">
+          <div class="brand-showcase">
+            <img
+              src="sfvc-logo.png"
+              alt="Logo SFVC Software Engineer — Sergio Francisco Velasco Cruz"
+              width="1536"
+              height="1024"
+              loading="lazy"
+            />
+          </div>
           <h3 style="margin-bottom:0.75rem;">{{ lang() === 'es' ? 'Perfil profesional' : 'Professional profile' }}</h3>
           <p style="font-size:1.08rem;margin-top:0;">{{ data.profile.aboutLead }}</p>
           <p class="muted" style="margin-bottom:0;">{{ data.profile.aboutBody }}</p>
@@ -264,6 +294,105 @@
       </div>
     </section>
 
+    <section id="certificaciones">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" style="margin-bottom:0.35rem;">
+            {{ lang() === 'es' ? 'Licencias y certificaciones' : 'Licenses & certifications' }}
+          </h2>
+          <p class="muted" style="margin:0;font-size:0.92rem;">
+            {{ lang() === 'es'
+              ? 'Credenciales verificables e insignias técnicas en Cloud, IA y bases de datos.'
+              : 'Verifiable credentials and technical badges across Cloud, AI, and databases.' }}
+          </p>
+        </div>
+        <div class="segmented">
+          <button type="button" [class.active]="certificationFilter() === 'all'" (click)="certificationFilter.set('all')">
+            {{ lang() === 'es' ? 'Todas' : 'All' }}
+          </button>
+          @for (issuer of certificationIssuers(); track issuer) {
+            <button type="button" [class.active]="certificationFilter() === issuer" (click)="certificationFilter.set(issuer)">
+              {{ issuer }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="cert-list">
+        @for (cert of filteredCertifications(); track cert.id) {
+          <article class="card cert-card" appSpotlight>
+            <div class="cert-row">
+              <div class="issuer-badge" [attr.data-issuer]="cert.issuerKey" aria-hidden="true">
+                @switch (cert.issuerKey) {
+                  @case ('google') {
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88z"/>
+                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.15-4.05 1.15-3.12 0-5.77-2.11-6.72-4.96H1.29v3.1A12 12 0 0 0 12 24z"/>
+                      <path fill="#FBBC05" d="M5.28 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.27V6.63H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.37l3.99-3.1z"/>
+                      <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.63l3.99 3.1c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                    </svg>
+                  }
+                  @case ('mongodb') {
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path fill="#10AA50" d="M12.4 2.1c-.2-.2-.6-.2-.8 0C9.7 4 6.2 8.2 6.2 13.4c0 3.7 2.2 6.5 4.8 7.6v1.9c0 .3.2.5.5.5h1c.3 0 .5-.2.5-.5V21c2.6-1.1 4.8-3.9 4.8-7.6 0-5.2-3.5-9.4-5.4-11.3z"/>
+                    </svg>
+                  }
+                  @case ('santander') {
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path fill="#EC0000" d="M12.6 3.2c-.5 1.8.8 3.2 2.2 4.3 1.7 1.3 3.2 2.7 3.2 5.4 0 3.4-2.7 6.1-6 6.1s-6-2.7-6-6.1c0-2.1 1.1-3.9 2.7-5.2-.3 1.6.7 2.8 1.8 3.7.8.7 1.6 1.4 1.6 2.6 0 .9-.6 1.7-1.5 1.9 1.5-.2 2.7-1.4 2.7-3 0-1.9-1.4-3-2.5-4.1-1-1-1.6-2.2-.8-3.9.4-.8 1.5-1.5 2.6-1.7z"/>
+                    </svg>
+                  }
+                  @case ('alura') {
+                    <span class="mono" style="font-size:0.9rem;font-weight:700;color:#6bd1ff;">al</span>
+                  }
+                  @default {
+                    <span class="mono" style="font-size:0.8rem;font-weight:700;">{{ cert.issuer.slice(0, 2).toUpperCase() }}</span>
+                  }
+                }
+              </div>
+
+              <div class="cert-body">
+                <div class="cert-head">
+                  <div>
+                    <h3 style="font-size:1.08rem;margin:0 0 0.2rem;">{{ cert.title }}</h3>
+                    <p style="margin:0;font-size:0.9rem;font-weight:500;">{{ cert.issuer }}</p>
+                  </div>
+                  @if (cert.credentialUrl) {
+                    <a
+                      class="btn detail-btn"
+                      [href]="cert.credentialUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {{ lang() === 'es' ? 'Ver credencial ↗' : 'Show credential ↗' }}
+                    </a>
+                  }
+                </div>
+
+                <p class="mono muted cert-meta">
+                  <span>{{ lang() === 'es' ? 'Expedición:' : 'Issued' }} {{ cert.issuedDate }}</span>
+                  @if (cert.credentialId) {
+                    <span> · {{ lang() === 'es' ? 'ID de credencial:' : 'Credential ID:' }} {{ cert.credentialId }}</span>
+                  }
+                </p>
+
+                @if (cert.summary) {
+                  <p class="muted" style="margin:0.55rem 0 0;font-size:0.9rem;">{{ cert.summary }}</p>
+                }
+
+                @if (cert.skills.length) {
+                  <p class="mono muted cert-skills">
+                    <span style="color:var(--accent);">{{ lang() === 'es' ? 'Aptitudes:' : 'Skills:' }}</span>
+                    {{ cert.skills.join(' · ') }}
+                  </p>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
     <section id="contacto">
       <div class="card contact-card">
         <div class="grid-2" style="gap:2rem;">
@@ -277,9 +406,22 @@
                 : 'Looking for a Java / Spring Boot / Angular / SQL Full-Stack Developer? Get in touch.' }}
             </p>
             <div style="border-top:1px solid var(--border);padding-top:1rem;margin-top:1.25rem;display:grid;gap:0.5rem;font-size:0.9rem;">
-              <div><span class="muted">Email:</span> <a class="mono" [href]="'mailto:' + data.profile.email">{{ data.profile.email }}</a></div>
+              <div class="email-row">
+                <span class="muted">Email:</span>
+                <a class="mono" [href]="'mailto:' + data.profile.email">{{ data.profile.email }}</a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  [class.copied]="copiedEmail()"
+                  (click)="copyEmail(data.profile.email)"
+                  [attr.aria-label]="lang() === 'es' ? 'Copiar correo' : 'Copy email'"
+                >
+                  {{ copiedEmail() ? (lang() === 'es' ? 'Copiado ✓' : 'Copied ✓') : (lang() === 'es' ? 'Copiar' : 'Copy') }}
+                </button>
+              </div>
               <div><span class="muted">{{ lang() === 'es' ? 'Teléfono:' : 'Phone:' }}</span> <span class="mono">{{ data.profile.phone }}</span></div>
-              <div><span class="muted">LinkedIn:</span> <a class="mono" [href]="data.profile.linkedinUrl" target="_blank" rel="noopener">{{ data.profile.linkedinLabel }}</a></div>
+              <div><span class="muted">LinkedIn:</span> <a class="mono" [href]="data.profile.linkedinUrl" target="_blank" rel="noopener noreferrer">{{ data.profile.linkedinLabel }}</a></div>
+              <div><span class="muted">GitHub:</span> <a class="mono" [href]="data.profile.githubUrl" target="_blank" rel="noopener noreferrer">{{ data.profile.githubLabel }}</a></div>
               <div><span class="muted">{{ lang() === 'es' ? 'Ubicación:' : 'Location:' }}</span> {{ data.profile.location }}</div>
             </div>
             <div style="margin-top:1.25rem;">
@@ -378,7 +520,11 @@
   }
 
   <footer class="container footer">
-    <p style="margin:0;">© 2026 {{ data.profile.fullName }}</p>
+    <p style="margin:0;">
+      © 2026 {{ data.profile.fullName }}
+      <span> · <a [href]="data.profile.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+      <span> · <a [href]="data.profile.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </p>
     <p style="margin:0;">
       <span>{{ data.profile.location }}</span>
       @if (totalVisits(); as visits) {

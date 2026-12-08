@@ -12,7 +12,7 @@ const NAV_ITEMS: Array<{id: string; es: string; en: string}> = [
   {id: 'experiencia', es: 'Experiencia', en: 'Experience'},
   {id: 'proyectos', es: 'Proyectos', en: 'Projects'},
   {id: 'habilidades', es: 'Habilidades', en: 'Skills'},
-  {id: 'spring-api', es: 'Spring API', en: 'Spring API'},
+  {id: 'certificaciones', es: 'Certificaciones', en: 'Certifications'},
 ];
 
 export function Navbar({lang, activeSection}: NavbarProps) {
