@@ -120,6 +120,50 @@ section { padding-block: 2.5rem; }
 .code-pre .k { color: var(--code-key); font-weight: 500; }
 .code-pre .s { color: var(--code-str); }
 .code-pre .t { color: var(--code-type); }
+.perspective-body { display: flex; flex-direction: column; gap: 0.9rem; padding: 1rem 1.1rem; }
+.perspective-grid { display: grid; gap: 0.75rem; grid-template-columns: 1fr; }
+@media (min-width: 36rem) { .perspective-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.perspective-tile {
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface-2);
+  padding: 0.8rem 0.9rem;
+}
+.perspective-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.perspective-tile strong {
+  display: block;
+  margin: 0.25rem 0 0.25rem;
+  font-size: 0.875rem;
+  color: var(--text);
+}
+.perspective-tile p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.perspective-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  font-size: 0.78rem;
+}
+.perspective-foot a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.perspective-foot a:hover { text-decoration: underline; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; white-space: nowrap;

@@ -1,4 +1,4 @@
-import {ArrowDownToLine, Check, Moon, Share2, Sun} from 'lucide-react';
+import {ArrowDownToLine, Briefcase, Check, Cpu, Moon, Share2, Sun} from 'lucide-react';
 import {useState} from 'react';
 import type {HighlightMetric, Language, ProfileDTO, Theme} from '../types/portfolio';
 import {trackEvent} from '../utils/analytics';
@@ -14,7 +14,7 @@ interface HeroSectionProps {
   onToggleTheme: () => void;
 }
 
-type CodeTab = 'spring' | 'sql';
+type HeroPerspective = 'hr' | 'tech';
 
 export function HeroSection({
   lang,
@@ -24,7 +24,7 @@ export function HeroSection({
   onChangeLang,
   onToggleTheme,
 }: HeroSectionProps) {
-  const [activeCodeTab, setActiveCodeTab] = useState<CodeTab>('spring');
+  const [perspective, setPerspective] = useState<HeroPerspective>('hr');
   const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied'>('idle');
 
   async function handleShare() {
@@ -181,85 +181,208 @@ export function HeroSection({
             </div>
           </div>
 
-          {/* Right column: Interactive code card + dual summary cards */}
+          {/* Right column: Interactive HR / Tech Lead switcher + dual summary cards */}
           <div className="flex min-w-0 flex-col justify-between gap-4 lg:col-span-6">
-            <SpotlightCard className="flex-1 p-0">
+            <SpotlightCard className="flex flex-1 flex-col p-0">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
-                <div role="tablist" aria-label="Code preview" className="flex items-center gap-1 rounded-lg bg-[var(--surface-2)] p-0.5 print:hidden">
+                <div
+                  role="tablist"
+                  aria-label={lang === 'es' ? 'Perspectiva del perfil' : 'Profile perspective'}
+                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--surface-2)] p-0.5 print:hidden"
+                >
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={activeCodeTab === 'spring'}
-                    onClick={() => setActiveCodeTab('spring')}
-                    className={`whitespace-nowrap rounded-md px-3 py-1 font-mono text-xs font-medium transition-colors duration-150 ${
-                      activeCodeTab === 'spring'
+                    aria-selected={perspective === 'hr'}
+                    onClick={() => {
+                      setPerspective('hr');
+                      trackEvent('hero-perspective-hr', 'Hero: Vista RR. HH.');
+                    }}
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                      perspective === 'hr'
                         ? 'bg-[var(--accent)] text-[var(--accent-text)]'
                         : 'text-[var(--muted)] hover:text-[var(--text)]'
                     }`}
                   >
-                    PortfolioController.java
+                    <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{lang === 'es' ? 'Vista RR. HH.' : 'HR View'}</span>
                   </button>
                   <button
                     type="button"
                     role="tab"
-                    aria-selected={activeCodeTab === 'sql'}
-                    onClick={() => setActiveCodeTab('sql')}
-                    className={`whitespace-nowrap rounded-md px-3 py-1 font-mono text-xs font-medium transition-colors duration-150 ${
-                      activeCodeTab === 'sql'
+                    aria-selected={perspective === 'tech'}
+                    onClick={() => {
+                      setPerspective('tech');
+                      trackEvent('hero-perspective-tech', 'Hero: Vista Tech Lead');
+                    }}
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                      perspective === 'tech'
                         ? 'bg-[var(--accent)] text-[var(--accent-text)]'
                         : 'text-[var(--muted)] hover:text-[var(--text)]'
                     }`}
                   >
-                    reporte_multimoneda.sql
+                    <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>{lang === 'es' ? 'Vista Tech Lead' : 'Tech Lead View'}</span>
                   </button>
                 </div>
-                <span className="font-mono text-xs text-[var(--muted)]">
-                  {activeCodeTab === 'spring' ? 'Spring Boot 3' : 'SQL Core Bancario'}
+
+                <span className="font-mono text-xs text-[var(--mint)]">
+                  {perspective === 'hr'
+                    ? lang === 'es'
+                      ? '5+ años · FinTech'
+                      : '5+ yrs · FinTech'
+                    : 'AWS · Spring · SQL'}
                 </span>
               </div>
 
-              {activeCodeTab === 'spring' ? (
-                <pre className="m-0 overflow-x-auto px-5 py-4 font-mono text-[0.82rem] leading-7 text-[var(--text)]">
-                  <code>
-                    <span className="text-[var(--code-type)]">@RestController</span>
-                    {'\n'}
-                    <span className="text-[var(--code-type)]">@RequestMapping</span>(
-                    <span className="text-[var(--code-str)]">&quot;/api/v1&quot;</span>){'\n'}
-                    <span className="text-[var(--code-type)]">@CrossOrigin</span>(origins ={' '}
-                    <span className="text-[var(--code-str)]">&quot;http://localhost:4200&quot;</span>){'\n'}
-                    <span className="text-[var(--code-key)]">public class</span> PortfolioController {'{\n'}
-                    {'  '}
-                    <span className="text-[var(--code-type)]">@GetMapping</span>(
-                    <span className="text-[var(--code-str)]">&quot;/portfolio&quot;</span>){'\n'}
-                    {'  '}
-                    <span className="text-[var(--code-key)]">public</span> ResponseEntity&lt;PortfolioDTO&gt; get(
-                    {'\n'}
-                    {'      '}
-                    <span className="text-[var(--code-type)]">@RequestParam</span> String lang) {'{\n'}
-                    {'    '}
-                    <span className="text-[var(--code-key)]">return</span> ResponseEntity.ok(service.find(lang));
-                    {'\n'}
-                    {'  }\n'}
-                    {'}'}
-                  </code>
-                </pre>
+              {perspective === 'hr' ? (
+                <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--mint)]">
+                        {lang === 'es' ? '2 años · SOFIPA' : '2 yrs · SOFIPA'}
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'Liderazgo técnico' : 'Technical leadership'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'Desarrollador líder en seguimiento mensual de KPIs, objetivos Q y coordinación técnica.'
+                          : 'Lead developer driving monthly KPIs, quarterly (Q) goals, and team alignment.'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--mint)]">
+                        {lang === 'es' ? 'ITIL · SLA 2021–2026' : 'ITIL · SLA 2021–2026'}
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'Estabilidad operativa' : 'Production stability'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'Reducción sostenida de tickets e incidencias con Buró, Círculo de Crédito y SMS.'
+                          : 'Sustained ticket reduction across core ops and credit bureau / SMS vendors.'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
+                        {lang === 'es' ? 'Híbrido / Remoto' : 'Hybrid / Remote'}
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'Disponibilidad e idiomas' : 'Availability & languages'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'Disponible para vacantes y proyectos. Español nativo e Inglés técnico.'
+                          : 'Open to full-time roles and projects. Native Spanish, technical English.'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
+                        {lang === 'es' ? 'Vigentes · Verificadas' : 'Verified credentials'}
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'Google Cloud & MongoDB' : 'Google Cloud & MongoDB'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'Gemini for DevOps Engineers, Cloud Data y MongoDB Node.js Path.'
+                          : 'Gemini for DevOps Engineers, Cloud Data & MongoDB Node.js Path.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
+                    <span>
+                      {lang === 'es'
+                        ? 'Enfoque: impacto de negocio, continuidad y entrega en Scrum.'
+                        : 'Focus: business continuity, SLA delivery & Scrum execution.'}
+                    </span>
+                    <a
+                      href="#certificaciones"
+                      className="font-semibold text-[var(--accent)] no-underline hover:underline"
+                    >
+                      {lang === 'es' ? 'Ver certificaciones →' : 'View certifications →'}
+                    </a>
+                  </div>
+                </div>
               ) : (
-                <pre className="m-0 overflow-x-auto px-5 py-4 font-mono text-[0.82rem] leading-7 text-[var(--text)]">
-                  <code>
-                    <span className="italic text-[var(--muted)]">-- Validación multimoneda SAFI (MXN / USD)</span>
-                    {'\n'}
-                    <span className="text-[var(--code-key)]">SELECT</span> c.ClienteID, m.MonedaCodigo,{'\n'}
-                    {'       '}
-                    <span className="text-[var(--code-key)]">SUM</span>(m.MontoBase) <span className="text-[var(--code-key)]">AS</span> SaldoBase,{'\n'}
-                    {'       '}
-                    <span className="text-[var(--code-key)]">SUM</span>(m.MontoBase / tc.TipoCambio) <span className="text-[var(--code-key)]">AS</span> SaldoUSD{'\n'}
-                    <span className="text-[var(--code-key)]">FROM</span> Clientes c{'\n'}
-                    <span className="text-[var(--code-key)]">JOIN</span> Movimientos m <span className="text-[var(--code-key)]">ON</span> m.ClienteID = c.ClienteID{'\n'}
-                    <span className="text-[var(--code-key)]">JOIN</span> TiposCambio tc <span className="text-[var(--code-key)]">ON</span> tc.Fecha = m.FechaOperacion{'\n'}
-                    <span className="text-[var(--code-key)]">WHERE</span> m.Estatus = <span className="text-[var(--code-str)]">&apos;VIGENTE&apos;</span>{'\n'}
-                    <span className="text-[var(--code-key)]">GROUP BY</span> c.ClienteID, m.MonedaCodigo;
-                  </code>
-                </pre>
+                <div className="flex flex-1 flex-col justify-between gap-4 p-5">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
+                        AWS · Docker · CI/CD
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'Arquitectura Cloud AWS' : 'AWS Cloud Architecture'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'Migración on-premise a AWS con ECR, CodeBuild, CodeCommit, RDS y S3.'
+                          : 'On-premise migration to AWS using ECR, CodeBuild, CodeCommit, RDS & S3.'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--accent)]">
+                        Java 21 · Spring Boot 3
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'Backend & Microservicios' : 'Backend & Microservices'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'APIs REST con Spring Boot y NestJS, JSP e integraciones externas.'
+                          : 'REST APIs with Spring Boot & NestJS, JSP and external integrations.'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--mint)]">
+                        SQL · SAFI · MXN/USD
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'SQL & Core Bancario' : 'SQL & Core Banking'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'Stored procedures SQL, validación multimoneda y reportes Excel/PDF.'
+                          : 'SQL stored procedures, multi-currency logic & regulatory Excel/PDF.'}
+                      </p>
+                    </div>
+
+                    <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-3.5">
+                      <p className="m-0 font-mono text-[11px] font-semibold uppercase tracking-wide text-[var(--mint)]">
+                        Angular · SQLite · Retrofit
+                      </p>
+                      <h2 className="mt-1 mb-1 text-sm font-semibold text-[var(--text)]">
+                        {lang === 'es' ? 'Frontend & Android offline' : 'Frontend & Android offline'}
+                      </h2>
+                      <p className="m-0 text-xs leading-relaxed text-[var(--muted)]">
+                        {lang === 'es'
+                          ? 'SPAs en Angular y apps Android Java online-offline con impresión Bluetooth.'
+                          : 'Angular SPAs and online-offline Android Java apps with Bluetooth print.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border)] pt-3 text-xs text-[var(--muted)]">
+                    <span>
+                      {lang === 'es'
+                        ? 'Enfoque: alta disponibilidad, SQL de alto volumen y contenedores.'
+                        : 'Focus: high availability, heavy SQL & containerized deployments.'}
+                    </span>
+                    <a
+                      href="#habilidades"
+                      className="font-semibold text-[var(--accent)] no-underline hover:underline"
+                    >
+                      {lang === 'es' ? 'Ver stack técnico →' : 'View technical stack →'}
+                    </a>
+                  </div>
+                </div>
               )}
             </SpotlightCard>
 

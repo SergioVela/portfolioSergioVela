@@ -26,7 +26,7 @@ export class AppComponent implements OnInit {
   readonly skillFilter = signal<string>('all');
   readonly certificationFilter = signal<string>('all');
   readonly postTopicFilter = signal<string>('all');
-  readonly activeCodeTab = signal<'spring' | 'sql'>('spring');
+  readonly heroPerspective = signal<'hr' | 'tech'>('hr');
   readonly selectedProject = signal<ProjectDTO | null>(null);
   readonly mobileMenuOpen = signal<boolean>(false);
   readonly copiedEmail = signal<boolean>(false);

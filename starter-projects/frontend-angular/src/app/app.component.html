@@ -103,39 +103,149 @@
         <div class="code-stack">
           <div class="card code-card">
             <div class="code-header">
-              <div class="segmented">
-                <button type="button" [class.active]="activeCodeTab() === 'spring'" (click)="activeCodeTab.set('spring')">
-                  PortfolioController.java
+              <div class="segmented" role="tablist" [attr.aria-label]="lang() === 'es' ? 'Perspectiva del perfil' : 'Profile perspective'">
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="heroPerspective() === 'hr'"
+                  [class.active]="heroPerspective() === 'hr'"
+                  (click)="heroPerspective.set('hr'); trackEvent('hero-perspective-hr', 'Hero: Vista RR. HH.')"
+                >
+                  {{ lang() === 'es' ? 'Vista RR. HH.' : 'HR View' }}
                 </button>
-                <button type="button" [class.active]="activeCodeTab() === 'sql'" (click)="activeCodeTab.set('sql')">
-                  reporte_multimoneda.sql
+                <button
+                  type="button"
+                  role="tab"
+                  [attr.aria-selected]="heroPerspective() === 'tech'"
+                  [class.active]="heroPerspective() === 'tech'"
+                  (click)="heroPerspective.set('tech'); trackEvent('hero-perspective-tech', 'Hero: Vista Tech Lead')"
+                >
+                  {{ lang() === 'es' ? 'Vista Tech Lead' : 'Tech Lead View' }}
                 </button>
               </div>
-              <span class="mono muted" style="font-size:0.75rem;">
-                {{ activeCodeTab() === 'spring' ? 'Spring Boot 3' : 'SQL Core' }}
+              <span class="mono mint" style="font-size:0.75rem;">
+                {{ heroPerspective() === 'hr'
+                  ? (lang() === 'es' ? '5+ años · FinTech' : '5+ yrs · FinTech')
+                  : 'AWS · Spring · SQL' }}
               </span>
             </div>
 
-            @if (activeCodeTab() === 'spring') {
-              <pre class="mono code-pre"><code><span class="t">&#64;RestController</span>
-<span class="t">&#64;RequestMapping</span>(<span class="s">"/api/v1"</span>)
-<span class="k">public class</span> PortfolioController &#123;
-  <span class="t">&#64;GetMapping</span>(<span class="s">"/portfolio"</span>)
-  <span class="k">public</span> ResponseEntity&lt;PortfolioDTO&gt; get(
-      <span class="t">&#64;RequestParam</span> String lang) &#123;
-    <span class="k">return</span> ResponseEntity.ok(service.find(lang));
-  &#125;
-&#125;</code></pre>
+            @if (heroPerspective() === 'hr') {
+              <div class="perspective-body">
+                <div class="perspective-grid">
+                  <div class="perspective-tile">
+                    <span class="mono mint perspective-kicker">
+                      {{ lang() === 'es' ? '2 años · SOFIPA' : '2 yrs · SOFIPA' }}
+                    </span>
+                    <strong>{{ lang() === 'es' ? 'Liderazgo técnico' : 'Technical leadership' }}</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'Desarrollador líder en seguimiento mensual de KPIs, objetivos Q y coordinación técnica.'
+                        : 'Lead developer driving monthly KPIs, quarterly (Q) goals, and team alignment.' }}
+                    </p>
+                  </div>
+
+                  <div class="perspective-tile">
+                    <span class="mono mint perspective-kicker">ITIL · SLA 2021–2026</span>
+                    <strong>{{ lang() === 'es' ? 'Estabilidad operativa' : 'Production stability' }}</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'Reducción sostenida de tickets e incidencias con Buró, Círculo de Crédito y SMS.'
+                        : 'Sustained ticket reduction across core ops and credit bureau / SMS vendors.' }}
+                    </p>
+                  </div>
+
+                  <div class="perspective-tile">
+                    <span class="mono accent perspective-kicker">
+                      {{ lang() === 'es' ? 'Híbrido / Remoto' : 'Hybrid / Remote' }}
+                    </span>
+                    <strong>{{ lang() === 'es' ? 'Disponibilidad e idiomas' : 'Availability & languages' }}</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'Disponible para vacantes y proyectos. Español nativo e Inglés técnico.'
+                        : 'Open to full-time roles and projects. Native Spanish, technical English.' }}
+                    </p>
+                  </div>
+
+                  <div class="perspective-tile">
+                    <span class="mono accent perspective-kicker">
+                      {{ lang() === 'es' ? 'Vigentes · Verificadas' : 'Verified credentials' }}
+                    </span>
+                    <strong>Google Cloud &amp; MongoDB</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'Gemini for DevOps Engineers, Cloud Data y MongoDB Node.js Path.'
+                        : 'Gemini for DevOps Engineers, Cloud Data & MongoDB Node.js Path.' }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="perspective-foot">
+                  <span class="muted">
+                    {{ lang() === 'es'
+                      ? 'Enfoque: impacto de negocio, continuidad y entrega en Scrum.'
+                      : 'Focus: business continuity, SLA delivery & Scrum execution.' }}
+                  </span>
+                  <a href="#certificaciones">
+                    {{ lang() === 'es' ? 'Ver certificaciones →' : 'View certifications →' }}
+                  </a>
+                </div>
+              </div>
             } @else {
-              <pre class="mono code-pre"><code><span class="muted">-- Validación multimoneda SAFI (MXN / USD)</span>
-<span class="k">SELECT</span> c.ClienteID, m.MonedaCodigo,
-       <span class="k">SUM</span>(m.MontoBase) <span class="k">AS</span> SaldoBase,
-       <span class="k">SUM</span>(m.MontoBase / tc.TipoCambio) <span class="k">AS</span> SaldoUSD
-<span class="k">FROM</span> Clientes c
-<span class="k">JOIN</span> Movimientos m <span class="k">ON</span> m.ClienteID = c.ClienteID
-<span class="k">JOIN</span> TiposCambio tc <span class="k">ON</span> tc.Fecha = m.FechaOperacion
-<span class="k">WHERE</span> m.Estatus = <span class="s">'VIGENTE'</span>
-<span class="k">GROUP BY</span> c.ClienteID, m.MonedaCodigo;</code></pre>
+              <div class="perspective-body">
+                <div class="perspective-grid">
+                  <div class="perspective-tile">
+                    <span class="mono accent perspective-kicker">AWS · Docker · CI/CD</span>
+                    <strong>{{ lang() === 'es' ? 'Arquitectura Cloud AWS' : 'AWS Cloud Architecture' }}</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'Migración on-premise a AWS con ECR, CodeBuild, CodeCommit, RDS y S3.'
+                        : 'On-premise migration to AWS using ECR, CodeBuild, CodeCommit, RDS & S3.' }}
+                    </p>
+                  </div>
+
+                  <div class="perspective-tile">
+                    <span class="mono accent perspective-kicker">Java 21 · Spring Boot 3</span>
+                    <strong>{{ lang() === 'es' ? 'Backend & Microservicios' : 'Backend & Microservices' }}</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'APIs REST con Spring Boot y NestJS, JSP e integraciones externas.'
+                        : 'REST APIs with Spring Boot & NestJS, JSP and external integrations.' }}
+                    </p>
+                  </div>
+
+                  <div class="perspective-tile">
+                    <span class="mono mint perspective-kicker">SQL · SAFI · MXN/USD</span>
+                    <strong>{{ lang() === 'es' ? 'SQL & Core Bancario' : 'SQL & Core Banking' }}</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'Stored procedures SQL, validación multimoneda y reportes Excel/PDF.'
+                        : 'SQL stored procedures, multi-currency logic & regulatory Excel/PDF.' }}
+                    </p>
+                  </div>
+
+                  <div class="perspective-tile">
+                    <span class="mono mint perspective-kicker">Angular · SQLite · Retrofit</span>
+                    <strong>{{ lang() === 'es' ? 'Frontend & Android offline' : 'Frontend & Android offline' }}</strong>
+                    <p>
+                      {{ lang() === 'es'
+                        ? 'SPAs en Angular y apps Android Java online-offline con impresión Bluetooth.'
+                        : 'Angular SPAs and online-offline Android Java apps with Bluetooth print.' }}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="perspective-foot">
+                  <span class="muted">
+                    {{ lang() === 'es'
+                      ? 'Enfoque: alta disponibilidad, SQL de alto volumen y contenedores.'
+                      : 'Focus: high availability, heavy SQL & containerized deployments.' }}
+                  </span>
+                  <a href="#habilidades">
+                    {{ lang() === 'es' ? 'Ver stack técnico →' : 'View technical stack →' }}
+                  </a>
+                </div>
+              </div>
             }
           </div>
 
