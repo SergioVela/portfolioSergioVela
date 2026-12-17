@@ -32,6 +32,9 @@ export class AppComponent implements OnInit {
   readonly copiedEmail = signal<boolean>(false);
   readonly shareStatus = signal<'idle' | 'shared' | 'copied'>('idle');
   readonly failedProjectImages = signal<Record<string, boolean>>({});
+  readonly photoLinkedinPosts = signal<Record<string, boolean>>({});
+  readonly failedLinkedinImages = signal<Record<string, boolean>>({});
+  readonly lightboxPost = signal<{ post: LinkedInPostDTO; images: string[]; index: number } | null>(null);
   private readonly safeEmbedCache = new Map<string, SafeResourceUrl>();
   private copyTimer?: ReturnType<typeof setTimeout>;
   private shareTimer?: ReturnType<typeof setTimeout>;
@@ -115,6 +118,43 @@ export class AppComponent implements OnInit {
     return posts.filter((post) => post.topic === filter);
   });
 
+  toggleLinkedinPostView(post: LinkedInPostDTO): void {
+    const showPhotos = !this.photoLinkedinPosts()[post.id];
+    this.photoLinkedinPosts.update((prev) => ({ ...prev, [post.id]: showPhotos }));
+    this.trackEvent(`linkedin-post-mode-${post.id}`, `${showPhotos ? 'Galería fotos' : 'Iframe'} LinkedIn: ${post.title}`);
+  }
+
+  markLinkedinImageFailed(postId: string, imgUrl: string): void {
+    this.failedLinkedinImages.update((prev) => ({ ...prev, [`${postId}:${imgUrl}`]: true }));
+  }
+
+  allValidLinkedinImages(post: LinkedInPostDTO): string[] {
+    const failed = this.failedLinkedinImages();
+    return (post.images ?? []).filter((url) => !failed[`${post.id}:${url}`]);
+  }
+
+  visibleLinkedinImages(post: LinkedInPostDTO): string[] {
+    return this.allValidLinkedinImages(post).slice(0, 4);
+  }
+
+  extraLinkedinImagesCount(post: LinkedInPostDTO): number {
+    return Math.max(0, this.allValidLinkedinImages(post).length - 4);
+  }
+
+  openPhotoLightbox(post: LinkedInPostDTO, index: number): void {
+    const images = this.allValidLinkedinImages(post);
+    if (!images.length) return;
+    this.trackEvent(`linkedin-post-media-${post.id}`, `Imagen LinkedIn: ${post.title}`);
+    this.lightboxPost.set({ post, images, index });
+  }
+
+  stepLightbox(delta: number): void {
+    const current = this.lightboxPost();
+    if (!current || current.images.length <= 1) return;
+    const nextIndex = (current.index + delta + current.images.length) % current.images.length;
+    this.lightboxPost.set({ ...current, index: nextIndex });
+  }
+
   private getSafeLinkedInEmbedUrl(rawInput: string): SafeResourceUrl | null {
     const trimmed = rawInput?.trim();
     if (!trimmed) return null;
@@ -129,7 +169,7 @@ export class AppComponent implements OnInit {
     let resolved: string | null = null;
     const urnMatch = candidate.match(/^(urn:li:(?:share|activity|ugcPost):[A-Za-z0-9_-]+)$/i);
     if (urnMatch) {
-      resolved = `https://www.linkedin.com/embed/feed/update/${urnMatch[1]}?collapsed=1`;
+      resolved = `https://www.linkedin.com/embed/feed/update/${urnMatch[1]}`;
     } else {
       try {
         const parsed = new URL(candidate);
@@ -138,6 +178,7 @@ export class AppComponent implements OnInit {
           (parsed.hostname === 'www.linkedin.com' || parsed.hostname === 'linkedin.com')
         ) {
           if (parsed.pathname.startsWith('/embed/')) {
+            parsed.searchParams.delete('collapsed');
             resolved = parsed.toString();
           } else {
             const postMatch =
@@ -146,7 +187,7 @@ export class AppComponent implements OnInit {
             if (postMatch?.[1]) {
               const value = postMatch[1];
               const urn = value.startsWith('urn:li:') ? value : `urn:li:activity:${value}`;
-              resolved = `https://www.linkedin.com/embed/feed/update/${urn}?collapsed=1`;
+              resolved = `https://www.linkedin.com/embed/feed/update/${urn}`;
             }
           }
         }
@@ -192,6 +233,10 @@ export class AppComponent implements OnInit {
 
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
+    if (this.lightboxPost()) {
+      this.lightboxPost.set(null);
+      return;
+    }
     if (this.selectedProject()) {
       this.selectedProject.set(null);
     }
@@ -199,6 +244,7 @@ export class AppComponent implements OnInit {
 
   loadLanguage(nextLang: Language): void {
     this.lang.set(nextLang);
+    this.postTopicFilter.set('all');
     document.documentElement.lang = nextLang;
     this.portfolioService.loadPortfolio(nextLang).subscribe();
   }

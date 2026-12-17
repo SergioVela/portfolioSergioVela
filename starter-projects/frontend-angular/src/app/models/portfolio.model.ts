@@ -89,7 +89,10 @@ export interface LinkedInPostDTO {
   id: string;
   title: string;
   topic: string;
+  author?: string;
   publishedAt?: string;
+  summary?: string;
+  images?: string[];
   embedUrl: string;
   postUrl?: string;
   height?: number;

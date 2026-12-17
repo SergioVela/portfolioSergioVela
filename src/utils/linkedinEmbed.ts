@@ -11,7 +11,7 @@ export function resolveLinkedInEmbedUrl(rawInput: string): string | null {
 
   const urnMatch = candidate.match(/^(urn:li:(?:share|activity|ugcPost):[A-Za-z0-9_-]+)$/i);
   if (urnMatch) {
-    return `https://www.linkedin.com/embed/feed/update/${urnMatch[1]}?collapsed=1`;
+    return `https://www.linkedin.com/embed/feed/update/${urnMatch[1]}`;
   }
 
   try {
@@ -22,6 +22,7 @@ export function resolveLinkedInEmbedUrl(rawInput: string): string | null {
     }
 
     if (parsed.pathname.startsWith('/embed/')) {
+      parsed.searchParams.delete('collapsed');
       return parsed.toString();
     }
 
@@ -32,7 +33,7 @@ export function resolveLinkedInEmbedUrl(rawInput: string): string | null {
     if (postActivityMatch?.[1]) {
       const value = postActivityMatch[1];
       const urn = value.startsWith('urn:li:') ? value : `urn:li:activity:${value}`;
-      return `https://www.linkedin.com/embed/feed/update/${urn}?collapsed=1`;
+      return `https://www.linkedin.com/embed/feed/update/${urn}`;
     }
   } catch {
     return null;

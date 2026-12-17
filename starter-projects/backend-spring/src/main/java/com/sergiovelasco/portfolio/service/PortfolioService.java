@@ -197,7 +197,74 @@ public class PortfolioService {
                         new CertificationDTO("google-gemini-devops", "Gemini for DevOps Engineers", "Google", "google", "Sep 2025", "18026760", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/18026760", "Insignia enfocada en la integración de IA generativa con flujos DevOps, gestión cloud y Google Kubernetes Engine (GKE).", List.of("Google Kubernetes Engine (GKE)", "Cloud Management", "Gemini", "DevOps")),
                         new CertificationDTO("mongodb-rag-apps", "Building RAG Apps Using MongoDB", "MongoDB", "mongodb", "May 2025", null, "https://www.credly.com/badges/51e4cc1a-a5e2-4b53-b757-a5ed16602e14/linked_in_profile", "Desarrollo de aplicaciones de generación aumentada por recuperación (RAG) utilizando búsqueda vectorial y MongoDB.", List.of("RAG", "MongoDB", "Vector Search"))
                 ),
-                List.of(),
+                List.of(
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7369018909812772866",
+                                "Certificación Gemini for DevOps Engineers — Google Cloud",
+                                "Google Cloud & IA",
+                                "Sergio Francisco Velasco Cruz",
+                                "3 sep 2025",
+                                "Obtención de la insignia Gemini for DevOps Engineers de Google Cloud, validando el uso de IA generativa para automatizar despliegues, optimizar infraestructura y agilizar la atención de incidencias.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQHx_VmDYcjHPQ/feedshare-shrink_480/B56ZkQDph4G0AY-/0/1756911016490?e=2147483647&v=beta&t=DBlc8t0idafq0NeGMY719FP33wjdTs5wLPTGyGH2teo"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7369018909812772866",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7369018909812772866/",
+                                860
+                        ),
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7374118327847358464",
+                                "Google Dev News: IA Generativa y tendencias de desarrollo",
+                                "Eventos Tech",
+                                "Sergio Francisco Velasco Cruz",
+                                "17 sep 2025",
+                                "Participación en sesión de Google for Developers sobre tendencias actuales en desarrollo de software, inteligencia artificial generativa y evolución de herramientas modernas de ingeniería.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE5Nu5v7p4Bzw/feedshare-image-high-res/B56ZlYhaXsG0Ao-/0/1758126808785?e=2147483647&v=beta&t=Xk_mL2gIGCmBKw2B6jWnF87j7lOknepHw1n-m1LdQNg",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGWrNaKwdtaNg/feedshare-image-high-res/B56ZlYhaYEJ4Ao-/0/1758126805625?e=2147483647&v=beta&t=916d-q00KQAi9Cme_UtGPXebojXoWcwl0hXBj4SLZsU",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE1Wf6BJ86EBw/feedshare-image-high-res/B56ZlYhaWrG0Aw-/0/1758126805060?e=2147483647&v=beta&t=8TjyJ7OA48IZ8MUXoHwNaNGRP6OabHpuBnLHNvaywTk",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQG70JIetOi6tw/feedshare-image-high-res/B56ZlYhaX0KMAs-/0/1758126803674?e=2147483647&v=beta&t=cco-Ug0ou0xCRrWp7SLxM8aXarbACMfwjr3T9E8GFKs"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7374118327847358464",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7374118327847358464/",
+                                899
+                        ),
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7376076602973048833",
+                                "Reconocimiento a la innovación — SOFIPA CORPORATION",
+                                "SOFIPA",
+                                "SOFIPA CORPORATION",
+                                "23 sep 2025",
+                                "Mención oficial de SOFIPA CORPORATION destacando la actualización tecnológica de Sergio Velasco en Google Dev News sobre IA generativa y transformación digital.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE5Nu5v7p4Bzw/feedshare-image-high-res/B56ZlYhaXsG0Ao-/0/1758126808785?e=2147483647&v=beta&t=Xk_mL2gIGCmBKw2B6jWnF87j7lOknepHw1n-m1LdQNg",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGWrNaKwdtaNg/feedshare-image-high-res/B56ZlYhaYEJ4Ao-/0/1758126805625?e=2147483647&v=beta&t=916d-q00KQAi9Cme_UtGPXebojXoWcwl0hXBj4SLZsU",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE1Wf6BJ86EBw/feedshare-image-high-res/B56ZlYhaWrG0Aw-/0/1758126805060?e=2147483647&v=beta&t=8TjyJ7OA48IZ8MUXoHwNaNGRP6OabHpuBnLHNvaywTk",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQG70JIetOi6tw/feedshare-image-high-res/B56ZlYhaX0KMAs-/0/1758126803674?e=2147483647&v=beta&t=cco-Ug0ou0xCRrWp7SLxM8aXarbACMfwjr3T9E8GFKs"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7376076602973048833",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7376076602973048833/",
+                                1429
+                        ),
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7493834481926078464",
+                                "AWS Summit 2026: Amazon Bedrock, Kiro, FinOps y Agentes de IA",
+                                "Eventos Tech",
+                                "Sergio Francisco Velasco Cruz",
+                                "14 ago 2026",
+                                "Reflexiones tras asistir al AWS Summit México 2026 sobre agentes con Amazon Bedrock, desarrollo asistido con Kiro, observabilidad con Postman, Datadog y Grafana, y gestión estratégica FinOps.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGtEDgZ4rFNNw/feedshare-shrink_800/B56Z_9ysg3KYAc-/0/1786669354673?e=2147483647&v=beta&t=xblwHt27txCnr1ogAahMIv6pW28d6yU28Ni2v8QUWSQ",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQFJpiDC_H0DaA/feedshare-image-high-res/B56Z_9yuWEHMAU-/0/1786669365925?e=2147483647&v=beta&t=WnAOUpUkUnDw_5tqGdIE30HaII7WdzyZmj63rzlJLxc",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGYHvolxB4MMg/feedshare-image-high-res/B56Z_9yuvRGQAU-/0/1786669368076?e=2147483647&v=beta&t=YpnTG0LAACncz5cTm6CdT1ooaa8_qwYOUQ3FDBpe4jA",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQFqj0hJoaDKhQ/feedshare-image-high-res/B56Z_9ytKwKYAY-/0/1786669360833?e=2147483647&v=beta&t=AaMcQMG8WYFnnYqSIyn3GwCroksuMwdDHzglxZ3qSck",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQH_kdsh2NtwRg/feedshare-image-high-res/B56Z_9ytOcKkAc-/0/1786669356325?e=2147483647&v=beta&t=1NwpXsz-Dnp5t5U5Lw9QlEH_n6x1nvU8SwhoIrI4jdY"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7493834481926078464",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7493834481926078464/",
+                                1655
+                        )
+                ),
                 new EducationDTO(
                         "Ingeniería en Sistemas Computacionales",
                         "Especialidad en Tecnologías Emergentes",
@@ -359,7 +426,74 @@ public class PortfolioService {
                         new CertificationDTO("google-gemini-devops", "Gemini for DevOps Engineers", "Google", "google", "Sep 2025", "18026760", "https://www.skills.google/public_profiles/529e2335-1c8a-4768-a07b-4982ae2099ea/badges/18026760", "Google Cloud badge validating skills in integrating generative AI with DevOps workflows, cloud management, and Google Kubernetes Engine (GKE).", List.of("Google Kubernetes Engine (GKE)", "Cloud Management", "Gemini", "DevOps")),
                         new CertificationDTO("mongodb-rag-apps", "Building RAG Apps Using MongoDB", "MongoDB", "mongodb", "May 2025", null, "https://www.credly.com/badges/51e4cc1a-a5e2-4b53-b757-a5ed16602e14/linked_in_profile", "Building Retrieval-Augmented Generation (RAG) applications powered by vector search and MongoDB.", List.of("RAG", "MongoDB", "Vector Search"))
                 ),
-                List.of(),
+                List.of(
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7369018909812772866",
+                                "Gemini for DevOps Engineers Certification — Google Cloud",
+                                "Google Cloud & AI",
+                                "Sergio Francisco Velasco Cruz",
+                                "Sep 3, 2025",
+                                "Earned the Google Cloud Gemini for DevOps Engineers credential, validating generative AI workflows to automate deployments, optimize cloud infrastructure, and speed up incident resolution.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQHx_VmDYcjHPQ/feedshare-shrink_480/B56ZkQDph4G0AY-/0/1756911016490?e=2147483647&v=beta&t=DBlc8t0idafq0NeGMY719FP33wjdTs5wLPTGyGH2teo"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7369018909812772866",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7369018909812772866/",
+                                860
+                        ),
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7374118327847358464",
+                                "Google Dev News: Generative AI & Developer Trends",
+                                "Tech Events",
+                                "Sergio Francisco Velasco Cruz",
+                                "Sep 17, 2025",
+                                "Joined a Google for Developers session exploring current engineering trends, generative AI workflows, and the ongoing evolution of modern software development tools.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE5Nu5v7p4Bzw/feedshare-image-high-res/B56ZlYhaXsG0Ao-/0/1758126808785?e=2147483647&v=beta&t=Xk_mL2gIGCmBKw2B6jWnF87j7lOknepHw1n-m1LdQNg",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGWrNaKwdtaNg/feedshare-image-high-res/B56ZlYhaYEJ4Ao-/0/1758126805625?e=2147483647&v=beta&t=916d-q00KQAi9Cme_UtGPXebojXoWcwl0hXBj4SLZsU",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE1Wf6BJ86EBw/feedshare-image-high-res/B56ZlYhaWrG0Aw-/0/1758126805060?e=2147483647&v=beta&t=8TjyJ7OA48IZ8MUXoHwNaNGRP6OabHpuBnLHNvaywTk",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQG70JIetOi6tw/feedshare-image-high-res/B56ZlYhaX0KMAs-/0/1758126803674?e=2147483647&v=beta&t=cco-Ug0ou0xCRrWp7SLxM8aXarbACMfwjr3T9E8GFKs"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7374118327847358464",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7374118327847358464/",
+                                899
+                        ),
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7376076602973048833",
+                                "Talent & Innovation Spotlight — SOFIPA CORPORATION",
+                                "SOFIPA",
+                                "SOFIPA CORPORATION",
+                                "Sep 23, 2025",
+                                "Official SOFIPA CORPORATION feature recognizing Sergio Velasco for staying at the forefront of Generative AI and software engineering during Google Dev News.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE5Nu5v7p4Bzw/feedshare-image-high-res/B56ZlYhaXsG0Ao-/0/1758126808785?e=2147483647&v=beta&t=Xk_mL2gIGCmBKw2B6jWnF87j7lOknepHw1n-m1LdQNg",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGWrNaKwdtaNg/feedshare-image-high-res/B56ZlYhaYEJ4Ao-/0/1758126805625?e=2147483647&v=beta&t=916d-q00KQAi9Cme_UtGPXebojXoWcwl0hXBj4SLZsU",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQE1Wf6BJ86EBw/feedshare-image-high-res/B56ZlYhaWrG0Aw-/0/1758126805060?e=2147483647&v=beta&t=8TjyJ7OA48IZ8MUXoHwNaNGRP6OabHpuBnLHNvaywTk",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQG70JIetOi6tw/feedshare-image-high-res/B56ZlYhaX0KMAs-/0/1758126803674?e=2147483647&v=beta&t=cco-Ug0ou0xCRrWp7SLxM8aXarbACMfwjr3T9E8GFKs"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7376076602973048833",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7376076602973048833/",
+                                1429
+                        ),
+                        new LinkedInPostDTO(
+                                "linkedin-ugc-7493834481926078464",
+                                "AWS Summit 2026: Amazon Bedrock, Kiro, FinOps & AI Agents",
+                                "Tech Events",
+                                "Sergio Francisco Velasco Cruz",
+                                "Aug 14, 2026",
+                                "Takeaways from AWS Summit Mexico 2026 on agentic AI with Amazon Bedrock, spec-driven development with Kiro, observability across Postman, Datadog & Grafana, and Cloud FinOps strategy.",
+                                List.of(
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGtEDgZ4rFNNw/feedshare-shrink_800/B56Z_9ysg3KYAc-/0/1786669354673?e=2147483647&v=beta&t=xblwHt27txCnr1ogAahMIv6pW28d6yU28Ni2v8QUWSQ",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQFJpiDC_H0DaA/feedshare-image-high-res/B56Z_9yuWEHMAU-/0/1786669365925?e=2147483647&v=beta&t=WnAOUpUkUnDw_5tqGdIE30HaII7WdzyZmj63rzlJLxc",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQGYHvolxB4MMg/feedshare-image-high-res/B56Z_9yuvRGQAU-/0/1786669368076?e=2147483647&v=beta&t=YpnTG0LAACncz5cTm6CdT1ooaa8_qwYOUQ3FDBpe4jA",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQFqj0hJoaDKhQ/feedshare-image-high-res/B56Z_9ytKwKYAY-/0/1786669360833?e=2147483647&v=beta&t=AaMcQMG8WYFnnYqSIyn3GwCroksuMwdDHzglxZ3qSck",
+                                        "https://media.licdn.com/dms/image/v2/D5622AQH_kdsh2NtwRg/feedshare-image-high-res/B56Z_9ytOcKkAc-/0/1786669356325?e=2147483647&v=beta&t=1NwpXsz-Dnp5t5U5Lw9QlEH_n6x1nvU8SwhoIrI4jdY"
+                                ),
+                                "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7493834481926078464",
+                                "https://www.linkedin.com/feed/update/urn:li:ugcPost:7493834481926078464/",
+                                1655
+                        )
+                ),
                 new EducationDTO(
                         "B.S. in Computer Systems Engineering",
                         "Major in Emerging Technologies",

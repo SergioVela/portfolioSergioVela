@@ -456,12 +456,12 @@
           </h2>
           <p class="muted" style="margin:0;font-size:0.92rem;">
             {{ lang() === 'es'
-              ? 'Publicaciones destacadas y contenido técnico incrustado directamente desde LinkedIn.'
-              : 'Featured technical updates and posts embedded directly from LinkedIn.' }}
+              ? 'Publicaciones integradas directamente con el formato oficial de LinkedIn y galería de respaldo.'
+              : 'Posts embedded directly with LinkedIn official format plus an instant photo gallery fallback.' }}
           </p>
         </div>
 
-        @if (postTopics().length) {
+        @if (postTopics().length > 1) {
           <div class="segmented">
             <button type="button" [class.active]="postTopicFilter() === 'all'" (click)="postTopicFilter.set('all')">
               {{ lang() === 'es' ? 'Todas' : 'All' }}
@@ -486,7 +486,20 @@
       </div>
 
       @if (filteredLinkedinPosts().length) {
-        <div class="grid-2">
+        <div class="linkedin-browser-note" role="note">
+          <span class="linkedin-browser-note-icon" aria-hidden="true">i</span>
+          <p>
+            @if (lang() === 'es') {
+              <strong>¿No aparecen las imágenes dentro de las publicaciones?</strong>
+              Algunos navegadores con protección estricta contra rastreadores (como Brave) bloquean las fotos dentro de los iframes de LinkedIn. Usa el botón <strong>Ver fotos</strong> en cada tarjeta o prueba abrir el portafolio en otro navegador como <strong>Chrome, Edge o Safari</strong>.
+            } @else {
+              <strong>Images not loading inside the embedded posts?</strong>
+              Some browsers with strict tracker blocking (such as Brave) block third-party media inside LinkedIn iframes. Use the <strong>Photos</strong> button on each card or try opening this portfolio in <strong>Chrome, Edge, or Safari</strong>.
+            }
+          </p>
+        </div>
+
+        <div class="grid-2 linkedin-posts-grid">
           @for (post of filteredLinkedinPosts(); track post.id) {
             <article class="card">
               <div class="linkedin-post-head">
@@ -498,30 +511,79 @@
                     }
                   </p>
                   <h3 style="font-size:1.05rem;margin:0;">{{ post.title }}</h3>
+                  @if (post.author) {
+                    <p class="muted" style="font-size:0.78rem;margin:0.25rem 0 0;">{{ post.author }}</p>
+                  }
                 </div>
-                @if (post.postUrl) {
-                  <a
-                    class="btn detail-btn"
-                    [href]="post.postUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    (click)="trackEvent('linkedin-post-' + post.id, 'Post LinkedIn: ' + post.title)"
-                  >
-                    {{ lang() === 'es' ? 'Abrir ↗' : 'Open ↗' }}
-                  </a>
-                }
+                <div class="linkedin-post-actions">
+                  @if (allValidLinkedinImages(post).length) {
+                    <button
+                      type="button"
+                      class="btn detail-btn"
+                      [class.active-mode]="photoLinkedinPosts()[post.id]"
+                      (click)="toggleLinkedinPostView(post)"
+                    >
+                      {{ photoLinkedinPosts()[post.id]
+                        ? 'Iframe'
+                        : (lang() === 'es' ? 'Ver fotos' : 'Photos') }}
+                    </button>
+                  }
+                  @if (post.postUrl) {
+                    <a
+                      class="btn detail-btn"
+                      [href]="post.postUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      (click)="trackEvent('linkedin-post-' + post.id, 'Post LinkedIn: ' + post.title)"
+                    >
+                      {{ lang() === 'es' ? 'Abrir ↗' : 'Open ↗' }}
+                    </a>
+                  }
+                </div>
               </div>
 
-              <div class="linkedin-embed-frame">
-                <iframe
-                  [src]="post.safeEmbedUrl"
-                  [title]="post.title"
-                  [attr.height]="post.height || 480"
-                  loading="lazy"
-                  allowfullscreen
-                  referrerpolicy="strict-origin-when-cross-origin"
-                ></iframe>
-              </div>
+              @if (!photoLinkedinPosts()[post.id] || !allValidLinkedinImages(post).length) {
+                <div class="linkedin-embed-frame">
+                  <iframe
+                    [src]="post.safeEmbedUrl"
+                    [title]="post.title"
+                    [attr.height]="post.height || 860"
+                    allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  ></iframe>
+                </div>
+              } @else {
+                @if (post.summary) {
+                  <p class="muted linkedin-post-summary">{{ post.summary }}</p>
+                }
+                @if (visibleLinkedinImages(post).length) {
+                  <div
+                    class="linkedin-gallery"
+                    [class.single]="visibleLinkedinImages(post).length === 1"
+                    [class.triple]="visibleLinkedinImages(post).length === 3"
+                  >
+                    @for (imgUrl of visibleLinkedinImages(post); track imgUrl; let idx = $index) {
+                      <button
+                        type="button"
+                        class="linkedin-gallery-item"
+                        (click)="openPhotoLightbox(post, idx)"
+                        [attr.aria-label]="lang() === 'es' ? 'Ampliar imagen ' + (idx + 1) : 'Enlarge image ' + (idx + 1)"
+                      >
+                        <img
+                          [src]="imgUrl"
+                          [alt]="post.title + ' (' + (idx + 1) + ')'"
+                          loading="lazy"
+                          referrerpolicy="no-referrer"
+                          (error)="markLinkedinImageFailed(post.id, imgUrl)"
+                        />
+                        @if (extraLinkedinImagesCount(post) > 0 && idx === visibleLinkedinImages(post).length - 1) {
+                          <span class="linkedin-more-badge">+{{ extraLinkedinImagesCount(post) }}</span>
+                        }
+                      </button>
+                    }
+                  </div>
+                }
+              }
             </article>
           }
         </div>
@@ -533,8 +595,8 @@
             </h3>
             <p class="muted" style="margin:0;font-size:0.92rem;max-width:44rem;">
               {{ lang() === 'es'
-                ? 'Esta sección acepta el código <iframe> oficial de LinkedIn (o la URL/URN de cada publicación) y los muestra en un grid responsivo de dos columnas.'
-                : 'This section renders official LinkedIn <iframe> embeds (or post URLs/URNs) in a responsive two-column grid.' }}
+                ? 'Esta sección acepta el código iframe oficial de LinkedIn (o la URL/URN de cada publicación) y los muestra en un grid responsivo de dos columnas.'
+                : 'This section renders official LinkedIn iframe embeds (or post URLs/URNs) in a responsive two-column grid.' }}
             </p>
           </div>
           <a
@@ -757,6 +819,64 @@
         </div>
 
         <p class="mono muted stack-line">{{ project.stack.join(' · ') }}</p>
+      </div>
+    </div>
+  }
+
+  @if (lightboxPost(); as lb) {
+    <div
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="lb.post.title"
+      (click)="lightboxPost.set(null)"
+    >
+      <div class="lightbox-dialog" (click)="$event.stopPropagation()">
+        <div class="modal-head">
+          <div style="min-width:0;">
+            <p class="mono mint" style="font-size:0.78rem;margin:0 0 0.25rem;">
+              {{ lb.post.topic }} · {{ lb.index + 1 }} / {{ lb.images.length }}
+            </p>
+            <h3 style="margin:0;font-size:1.1rem;">{{ lb.post.title }}</h3>
+          </div>
+          <div class="linkedin-post-actions">
+            @if (lb.post.postUrl) {
+              <a class="btn detail-btn" [href]="lb.post.postUrl" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+              </a>
+            }
+            <button
+              type="button"
+              class="btn"
+              (click)="lightboxPost.set(null)"
+              [attr.aria-label]="lang() === 'es' ? 'Cerrar' : 'Close'"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div class="lightbox-frame">
+          <img [src]="lb.images[lb.index]" [alt]="lb.post.title" referrerpolicy="no-referrer" />
+          @if (lb.images.length > 1) {
+            <button
+              type="button"
+              class="lightbox-nav prev"
+              (click)="stepLightbox(-1)"
+              [attr.aria-label]="lang() === 'es' ? 'Anterior' : 'Previous'"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              class="lightbox-nav next"
+              (click)="stepLightbox(1)"
+              [attr.aria-label]="lang() === 'es' ? 'Siguiente' : 'Next'"
+            >
+              ›
+            </button>
+          }
+        </div>
       </div>
     </div>
   }

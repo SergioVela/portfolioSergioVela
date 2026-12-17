@@ -87,7 +87,10 @@ public final class PortfolioDTOs {
             String id,
             String title,
             String topic,
+            String author,
             String publishedAt,
+            String summary,
+            List<String> images,
             String embedUrl,
             String postUrl,
             Integer height
